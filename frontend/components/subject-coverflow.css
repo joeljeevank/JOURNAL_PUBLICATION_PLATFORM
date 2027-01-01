@@ -1,0 +1,352 @@
+/* =====================================================================
+   Subject Areas — 3D Coverflow
+   Center card faces forward, side cards rotate inward with depth & dimming,
+   soft mirrored reflection underneath, drag/swipe + arrow + click support.
+   ===================================================================== */
+
+.cf-shell {
+  position: relative;
+  width: 100%;
+  outline: none;
+  padding: 6px 0 8px;
+}
+
+.cf-shell:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 8px;
+  border-radius: 14px;
+}
+
+.cf-stage-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+
+.cf-stage {
+  position: relative;
+  width: 100%;
+  height: 492px;
+  perspective: 1280px;
+  perspective-origin: 50% 42%;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 22px;
+  overflow: hidden;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.cf-stage.is-dragging {
+  cursor: grabbing;
+}
+
+/* Individual 3D item wrapper (card + reflection) driven smoothly at 60fps via rAF */
+.cf-item {
+  position: absolute;
+  width: 318px;
+  left: 50%;
+  margin-left: -159px;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+  cursor: pointer;
+}
+
+.cf-item.is-center {
+  cursor: default;
+}
+
+/* Card Face */
+.cf-card {
+  position: relative;
+  width: 100%;
+  height: 368px;
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--navy);
+  border: 1.5px solid rgba(11, 37, 69, 0.16);
+  box-shadow: 0 22px 44px rgba(11, 37, 69, 0.24);
+  transition:
+    border-color 0.35s ease,
+    box-shadow 0.4s ease;
+}
+
+.cf-item.is-center .cf-card {
+  border-color: rgba(224, 165, 38, 0.85);
+  box-shadow:
+    0 28px 60px rgba(11, 37, 69, 0.34),
+    0 0 0 1px rgba(224, 165, 38, 0.35);
+}
+
+.cf-card__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.cf-item.is-center .cf-card__img {
+  transform: scale(1.04);
+}
+
+.cf-card__scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(6, 20, 40, 0.94) 0%,
+    rgba(11, 37, 69, 0.48) 48%,
+    rgba(11, 37, 69, 0.1) 100%
+  );
+  pointer-events: none;
+}
+
+.cf-card__index {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 34px;
+  height: 28px;
+  padding: 0 9px;
+  border-radius: 999px;
+  background: rgba(11, 37, 69, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  backdrop-filter: blur(6px);
+  transition: background-color 0.35s ease, color 0.35s ease, border-color 0.35s ease;
+}
+
+.cf-item.is-center .cf-card__index {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--navy);
+}
+
+.cf-card__body {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 2;
+  padding: 20px 20px 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.cf-card__title {
+  font-family: var(--font-heading), Georgia, serif;
+  font-size: 1.28rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #FFFFFF;
+  margin: 0;
+  text-shadow: 0 3px 14px rgba(0, 0, 0, 0.45);
+}
+
+.cf-card__rule {
+  display: block;
+  width: 44px;
+  height: 2px;
+  border-radius: 999px;
+  background: var(--gold);
+  margin: 9px 0 8px;
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+.cf-card__desc-wrap {
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+}
+
+.cf-card__desc {
+  margin: 0;
+  font-size: 0.82rem;
+  line-height: 1.48;
+  color: rgba(235, 241, 248, 0.9);
+}
+
+/* Soft Mirrored Reflection under each card */
+.cf-reflection {
+  position: relative;
+  width: 100%;
+  height: 78px;
+  margin-top: 8px;
+  border-radius: 12px 12px 0 0;
+  overflow: hidden;
+  opacity: 0.3;
+  pointer-events: none;
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.85) 0%, transparent 92%);
+  -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.85) 0%, transparent 92%);
+  transition: opacity 0.45s ease;
+}
+
+.cf-item.is-center .cf-reflection {
+  opacity: 0.42;
+}
+
+.cf-reflection__img {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 368px;
+  object-fit: cover;
+  object-position: center;
+  transform: scaleY(-1);
+  filter: blur(1.2px);
+}
+
+.cf-reflection__fade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.08) 0%,
+    rgba(255, 255, 255, 0.88) 92%
+  );
+}
+
+/* Left / Right Navigation Arrows */
+.cf-arrow {
+  position: absolute;
+  top: 184px;
+  z-index: 40;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(11, 37, 69, 0.16);
+  background: #FFFFFF;
+  color: var(--navy);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 10px 24px rgba(11, 37, 69, 0.14);
+  transition:
+    background-color 0.18s ease,
+    color 0.18s ease,
+    border-color 0.18s ease,
+    transform 0.18s ease,
+    box-shadow 0.18s ease;
+}
+
+.cf-arrow:hover {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: var(--gold);
+  transform: scale(1.06);
+  box-shadow: 0 14px 28px rgba(11, 37, 69, 0.22);
+}
+
+.cf-arrow:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.cf-arrow--left {
+  left: 8px;
+}
+
+.cf-arrow--right {
+  right: 8px;
+}
+
+/* Pagination Dots */
+.cf-dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 2px;
+}
+
+.cf-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  border: none;
+  padding: 0;
+  background: rgba(11, 37, 69, 0.22);
+  cursor: pointer;
+  transition: width 0.28s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease;
+}
+
+.cf-dot:hover {
+  background: rgba(11, 37, 69, 0.45);
+}
+
+.cf-dot.is-active {
+  width: 28px;
+  background: var(--gold);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .cf-stage {
+    height: 430px;
+    padding-top: 14px;
+  }
+
+  .cf-item {
+    width: 256px;
+    margin-left: -128px;
+  }
+
+  .cf-card {
+    height: 320px;
+  }
+
+  .cf-reflection {
+    height: 60px;
+  }
+
+  .cf-reflection__img {
+    height: 320px;
+  }
+
+  .cf-arrow {
+    top: 152px;
+    width: 40px;
+    height: 40px;
+  }
+
+  .cf-arrow--left {
+    left: 2px;
+  }
+
+  .cf-arrow--right {
+    right: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cf-item,
+  .cf-card,
+  .cf-card__img,
+  .cf-card__index,
+  .cf-card__rule,
+  .cf-card__desc,
+  .cf-reflection,
+  .cf-arrow,
+  .cf-dot {
+    transition: none !important;
+  }
+}

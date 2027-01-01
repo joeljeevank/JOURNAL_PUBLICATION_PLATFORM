@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Editorial Dashboard — The Campus Scholar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="/css/styles.css" />
+  <link rel="stylesheet" href="/css/dashboard-theme.css" />
+</head>
+<body class="has-sidebar">
+  <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+  <div class="author-layout">
+    <!-- Left Sidebar (matches /cmc look, NO CMS folder — only Submitted Papers & Reviewers) -->
+    <aside class="author-sidebar" id="editor-sidebar" aria-label="Editorial menu">
+      <div class="author-sidebar__brand">
+        <a href="http://localhost:3000" class="author-sidebar__brand-link">
+          <span class="logo-frame logo-frame--sm">
+            <img src="/assets/college-logo.png" alt="Madras Christian College crest logo" width="40" height="40" />
+          </span>
+          <span class="author-sidebar__brand-text">
+            <span class="author-sidebar__title">The Campus Scholar</span>
+            <span class="author-sidebar__sub" id="editor-sidebar-role">Editorial Portal</span>
+          </span>
+        </a>
+        <button type="button" class="left-drawer__close" id="sidebar-close" aria-label="Close menu">&times;</button>
+      </div>
+
+      <div class="author-sidebar__user">
+        <span class="author-sidebar__avatar" id="editor-avatar">E</span>
+        <div class="author-sidebar__user-info">
+          <span class="author-sidebar__user-name" id="editor-name">Editor</span>
+          <span class="author-sidebar__user-meta" id="editor-role-badge">—</span>
+        </div>
+      </div>
+
+      <nav class="author-sidebar__nav" aria-label="Editorial navigation">
+        <button
+          type="button"
+          class="author-sidebar__link editor-nav-btn is-active"
+          data-tab="papers"
+          aria-current="page"
+        >
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+            <polyline points="14 2 14 8 20 8" />
+            <line x1="16" y1="13" x2="8" y2="13" />
+            <line x1="16" y1="17" x2="8" y2="17" />
+          </svg>
+          <span>Submitted Papers</span>
+        </button>
+
+        <button
+          type="button"
+          class="author-sidebar__link editor-nav-btn"
+          data-tab="reviewers"
+        >
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+            <circle cx="8.5" cy="7" r="4" />
+            <polyline points="17 11 19 13 23 9" />
+          </svg>
+          <span>Reviewers</span>
+        </button>
+
+        <button
+          type="button"
+          class="author-sidebar__link editor-nav-btn"
+          data-tab="password"
+        >
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+            <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+          </svg>
+          <span>Change Password</span>
+        </button>
+      </nav>
+
+      <div class="author-sidebar__footer">
+        <form method="POST" action="/logout" class="logout-form" style="width:100%;">
+          <button type="submit" class="author-sidebar__logout">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+              <polyline points="16 17 21 12 16 7" />
+              <line x1="21" y1="12" x2="9" y2="12" />
+            </svg>
+            <span>Logout</span>
+          </button>
+        </form>
+      </div>
+    </aside>
+
+    <!-- Main Dashboard Area -->
+    <div class="author-main">
+      <header class="editor-topbar">
+        <div class="editor-topbar__left">
+          <button type="button" class="editor-topbar__menu" id="sidebar-toggle" aria-label="Open menu" aria-expanded="false">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <line x1="3" y1="12" x2="21" y2="12" />
+              <line x1="3" y1="18" x2="21" y2="18" />
+            </svg>
+          </button>
+          <div>
+            <h1 class="editor-topbar__title" id="editor-page-title">Submitted Papers</h1>
+            <p class="editor-topbar__sub" id="editor-page-sub">Welcome</p>
+          </div>
+        </div>
+
+        <div class="editor-topbar__right" id="ed-notif-bell-wrap" hidden>
+          <button
+            type="button"
+            class="ed-bell-btn"
+            id="ed-notif-bell"
+            aria-haspopup="true"
+            aria-expanded="false"
+            aria-label="Editorial notifications"
+            title="Reviewer approval notifications"
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+              <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+            </svg>
+            <span class="ed-bell-badge" id="ed-notif-badge" hidden>0</span>
+          </button>
+
+          <div class="ed-notif-popover" id="ed-notif-popover" role="region" aria-label="Notifications" hidden>
+            <div class="ed-notif-popover__head">
+              <strong>Editorial Notifications</strong>
+              <button type="button" class="ed-notif-popover__clear" id="ed-popover-dismiss" hidden>Mark all read</button>
+            </div>
+            <div class="ed-notif-popover__list" id="ed-notif-popover-list"></div>
+          </div>
+        </div>
+      </header>
+
+      <main class="editor-content">
+        <!-- Tab 1: Submitted Papers (Live from MySQL) -->
+        <section id="panel-papers" class="editor-panel" aria-label="Submitted papers">
+          <!-- Unread Ready-to-Publish Notifications (Managing Editor Only) -->
+          <div class="ed-notif-banner" id="ed-notif-banner" hidden>
+            <div class="ed-notif-banner__head">
+              <div>
+                <strong>Ready to Publish Notification</strong>
+                <span class="ed-notif-banner__count" id="ed-notif-count"></span>
+              </div>
+              <button type="button" class="btn btn--ghost-navy btn--xs" id="ed-notif-dismiss">Mark all read</button>
+            </div>
+            <div class="ed-notif-banner__list" id="ed-notif-list"></div>
+          </div>
+
+          <!-- Clickable Summary Cards (real data from /api/editor/papers) -->
+          <div class="sj-stats-grid sj-stats-grid--6" role="group" aria-label="Filter submitted papers by status">
+            <button type="button" class="sj-stat-card is-active" data-ed-filter="all" aria-pressed="true">
+              <div class="sj-stat-card__top">
+                <span class="sj-stat-card__label">Total Papers</span>
+                <span class="sj-stat-card__icon" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                </span>
+              </div>
+              <span class="sj-stat-card__value" id="ed-stat-total">—</span>
+              <span class="sj-stat-card__hint">All submitted manuscripts</span>
+            </button>
+
+            <button type="button" class="sj-stat-card sj-stat-card--action" data-ed-filter="unassigned" aria-pressed="false">
+              <div class="sj-stat-card__top">
+                <span class="sj-stat-card__label">Unassigned</span>
+                <span class="sj-stat-card__icon" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                </span>
+              </div>
+              <span class="sj-stat-card__value" id="ed-stat-unassigned">—</span>
+              <span class="sj-stat-card__hint">Need a reviewer</span>
+            </button>
+
+            <button type="button" class="sj-stat-card sj-stat-card--review" data-ed-filter="pending_invite" aria-pressed="false">
+              <div class="sj-stat-card__top">
+                <span class="sj-stat-card__label">Pending Invite</span>
+                <span class="sj-stat-card__icon" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                </span>
+              </div>
+              <span class="sj-stat-card__value" id="ed-stat-pending">—</span>
+              <span class="sj-stat-card__hint">Awaiting reviewer reply</span>
+            </button>
+
+            <button type="button" class="sj-stat-card sj-stat-card--done" data-ed-filter="under_review" aria-pressed="false">
+              <div class="sj-stat-card__top">
+                <span class="sj-stat-card__label">Under Review</span>
+                <span class="sj-stat-card__icon" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                </span>
+              </div>
+              <span class="sj-stat-card__value" id="ed-stat-review">—</span>
+              <span class="sj-stat-card__hint">Accepted &amp; reviewing</span>
+            </button>
+
+            <button type="button" class="sj-stat-card sj-stat-card--ready" data-ed-filter="ready_to_publish" aria-pressed="false">
+              <div class="sj-stat-card__top">
+                <span class="sj-stat-card__label">Ready to Publish</span>
+                <span class="sj-stat-card__icon" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3 7h7l-5.5 4.2 2.1 6.8L12 16l-6.6 4 2.1-6.8L2 9h7z"/></svg>
+                </span>
+              </div>
+              <span class="sj-stat-card__value" id="ed-stat-ready">—</span>
+              <span class="sj-stat-card__hint">Reviewer approved</span>
+            </button>
+
+            <button type="button" class="sj-stat-card sj-stat-card--published" data-ed-filter="published" aria-pressed="false">
+              <div class="sj-stat-card__top">
+                <span class="sj-stat-card__label">Published</span>
+                <span class="sj-stat-card__icon" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                </span>
+              </div>
+              <span class="sj-stat-card__value" id="ed-stat-published">—</span>
+              <span class="sj-stat-card__hint">Published articles</span>
+            </button>
+          </div>
+
+          <!-- Single Toolbar (no duplicate heading; title is in topbar) -->
+          <div class="sj-filter-bar" style="margin-bottom: 14px;">
+            <span id="editor-papers-count" style="font-weight:600;color:var(--sj-navy);">Loading manuscripts…</span>
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="sj-filter-clear" id="ed-filter-clear" hidden>Show all</button>
+              <input
+                type="search"
+                id="editor-papers-search"
+                class="form-input"
+                placeholder="Search title, author, subject..."
+                style="width:240px;padding:7px 12px;font-size:0.86rem;"
+              />
+              <button
+                type="button"
+                class="btn btn--outline-blue btn--icon"
+                id="editor-papers-refresh"
+                title="Refresh"
+                aria-label="Refresh submitted papers"
+              >
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+                  <polyline points="3 3 3 8 8 8" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="alert alert--success" id="editor-papers-success" role="status" hidden>
+            <svg class="alert__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+              <polyline points="22 4 12 14.01 9 11.01" />
+            </svg>
+            <span class="alert__text"></span>
+          </div>
+
+          <div class="alert alert--error" id="editor-papers-error" role="alert" hidden>
+            <svg class="alert__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10" />
+              <line x1="12" y1="8" x2="12" y2="12" />
+              <line x1="12" y1="16" x2="12.01" y2="16" />
+            </svg>
+            <span class="alert__text"></span>
+          </div>
+
+          <div class="sj-table-card">
+            <div id="editor-papers-loading" style="padding: 20px;">
+              <div class="sj-skeleton sj-skeleton--title" style="margin-bottom:12px;"></div>
+              <div class="sj-skeleton sj-skeleton--bar"></div>
+            </div>
+
+            <div id="editor-papers-empty" class="sj-empty" style="border:none;border-radius:0;" hidden>
+              <svg class="sj-empty__icon" width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                <polyline points="14 2 14 8 20 8" />
+                <line x1="16" y1="13" x2="8" y2="13" />
+                <line x1="16" y1="17" x2="8" y2="17" />
+              </svg>
+              <h2 class="sj-empty__title">No matching manuscripts</h2>
+              <p class="sj-empty__desc" style="margin-bottom: 0;">Try clearing your search or selecting another summary card above.</p>
+            </div>
+
+            <div id="editor-papers-table-wrap" class="table-responsive table-responsive--fit" hidden>
+              <table class="papers-table papers-table--fit sj-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Title</th>
+                    <th scope="col">Author</th>
+                    <th scope="col">Subject Area</th>
+                    <th scope="col">Submitted</th>
+                    <th scope="col">Ver.</th>
+                    <th scope="col">Status</th>
+                    <th scope="col">Assigned Reviewer</th>
+                    <th scope="col">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="editor-papers-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- Tab 2: Reviewers -->
+        <section id="panel-reviewers" class="editor-panel" aria-labelledby="reviewers-panel-title" hidden>
+          <div class="portal-card portal-card--compact">
+            <div class="portal-card__header" style="margin-bottom: 16px;">
+              <h2 id="reviewers-panel-title" style="font-size: 1.25rem; margin-bottom: 14px;">Reviewers</h2>
+              <button
+                type="button"
+                class="btn btn--gold btn--sm"
+                id="open-add-reviewer-btn"
+                hidden
+              >
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="12" y1="5" x2="12" y2="19" />
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                </svg>
+                Add Reviewer
+              </button>
+            </div>
+
+            <div class="alert alert--success" id="reviewers-success" role="status" hidden>
+              <svg class="alert__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                <polyline points="22 4 12 14.01 9 11.01" />
+              </svg>
+              <span class="alert__text"></span>
+            </div>
+
+            <div class="alert alert--error" id="reviewers-error" role="alert" hidden>
+              <svg class="alert__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10" />
+                <line x1="12" y1="8" x2="12" y2="12" />
+                <line x1="12" y1="16" x2="12.01" y2="16" />
+              </svg>
+              <span class="alert__text"></span>
+            </div>
+
+            <div id="reviewers-empty" class="empty-state" style="padding: 48px 16px;">
+              <svg class="empty-state__icon" width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                <circle cx="8.5" cy="7" r="4" />
+                <polyline points="17 11 19 13 23 9" />
+              </svg>
+              <p class="empty-state__desc" style="margin-bottom: 0;">No data to display yet.</p>
+            </div>
+
+            <div id="reviewers-table-wrap" class="table-responsive table-responsive--fit sj-table-card" hidden>
+              <table class="papers-table papers-table--fit sj-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Professor</th>
+                    <th scope="col">Designation</th>
+                    <th scope="col">Department</th>
+                    <th scope="col">Specialized In</th>
+                    <th scope="col">College Email</th>
+                    <th scope="col">Phone</th>
+                    <th scope="col">Status</th>
+                    <th scope="col">Added</th>
+                    <th scope="col">Action</th>
+                  </tr>
+                </thead>
+                <tbody id="reviewers-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+        <!-- Tab 3: Change Password (Inline, matches /cmc) -->
+        <section id="panel-password" class="editor-panel" data-cp-panel aria-labelledby="editor-cp-title" hidden>
+          <div class="portal-card portal-card--compact">
+            <div class="portal-card__header" style="margin-bottom: 18px;">
+              <h2 id="editor-cp-title" style="font-size: 1.28rem; margin-bottom: 4px;">Change Password</h2>
+              <p class="portal-card__subtitle">
+                Enter your current password and choose a new password (minimum 8 characters). Updates immediately in the database.
+              </p>
+            </div>
+
+            <div class="alert alert--success" data-cp-success role="status" hidden>
+              <svg class="alert__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                <polyline points="22 4 12 14.01 9 11.01" />
+              </svg>
+              <span class="alert__text"></span>
+            </div>
+
+            <div class="alert alert--error" data-cp-error role="alert" hidden>
+              <svg class="alert__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10" />
+                <line x1="12" y1="8" x2="12" y2="12" />
+                <line x1="12" y1="16" x2="12.01" y2="16" />
+              </svg>
+              <span class="alert__text"></span>
+            </div>
+
+            <form data-inline-cp novalidate style="max-width: 560px;">
+              <div class="form-field" style="margin-bottom: 16px;">
+                <label class="form-label" for="ed_current_password">
+                  Current Password<span class="form-required">*</span>
+                </label>
+                <input class="form-input" type="password" id="ed_current_password" name="current_password" autocomplete="current-password" required />
+              </div>
+
+              <div class="form-field" style="margin-bottom: 16px;">
+                <label class="form-label" for="ed_new_password">
+                  New Password<span class="form-required">*</span>
+                </label>
+                <input class="form-input" type="password" id="ed_new_password" name="new_password" minlength="8" autocomplete="new-password" placeholder="Minimum 8 characters" required />
+              </div>
+
+              <div class="form-field" style="margin-bottom: 20px;">
+                <label class="form-label" for="ed_confirm_password">
+                  Confirm New Password<span class="form-required">*</span>
+                </label>
+                <input class="form-input" type="password" id="ed_confirm_password" name="confirm_password" minlength="8" autocomplete="new-password" placeholder="Re-enter new password" required />
+              </div>
+
+              <button type="submit" class="btn btn--gold">Update Password</button>
+            </form>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Add Reviewer Modal Popup (Managing Editor only) -->
+  <div class="modal-backdrop" id="add-reviewer-modal" role="presentation" hidden>
+    <div
+      class="modal-dialog"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="add-reviewer-modal-title"
+    >
+      <div class="modal-dialog__head">
+        <div>
+          <h2 id="add-reviewer-modal-title" class="modal-dialog__title">Add Reviewer</h2>
+          <p class="modal-dialog__subtitle" id="add-reviewer-modal-subtitle">All fields are required.</p>
+        </div>
+        <button
+          type="button"
+          class="modal-dialog__close"
+          id="close-add-reviewer-btn"
+          aria-label="Close modal"
+        >
+          &times;
+        </button>
+      </div>
+
+      <form id="add-reviewer-form" class="modal-dialog__body" novalidate>
+        <div class="alert alert--error" id="modal-reviewer-error" role="alert" hidden>
+          <svg class="alert__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10" />
+            <line x1="12" y1="8" x2="12" y2="12" />
+            <line x1="12" y1="16" x2="12.01" y2="16" />
+          </svg>
+          <span class="alert__text"></span>
+        </div>
+
+        <div class="form-grid">
+          <div class="form-field form-span-2">
+            <label class="form-label" for="rev_name">
+              Professor Name<span class="form-required">*</span>
+            </label>
+            <input
+              class="form-input"
+              type="text"
+              id="rev_name"
+              name="name"
+              maxlength="120"
+              placeholder="e.g., Dr. Priya Nair"
+              required
+            />
+            <span class="field-error" id="err-rev_name"></span>
+          </div>
+
+          <div class="form-field">
+            <label class="form-label" for="rev_designation">
+              Designation<span class="form-required">*</span>
+            </label>
+            <select class="form-select" id="rev_designation" name="designation" required>
+              <option value="">Select designation...</option>
+              <option value="Professor">Professor</option>
+              <option value="Associate Professor">Associate Professor</option>
+              <option value="Assistant Professor">Assistant Professor</option>
+              <option value="Other">Other</option>
+            </select>
+            <span class="field-error" id="err-rev_designation"></span>
+          </div>
+
+          <div class="form-field">
+            <label class="form-label" for="rev_department">
+              Department<span class="form-required">*</span>
+            </label>
+            <select class="form-select" id="rev_department" name="department" required>
+              <option value="">Select department...</option>
+              <optgroup label="Computing &amp; Data">
+                <option value="Computer Science">Computer Science</option>
+                <option value="Computer Applications (MCA)">Computer Applications (MCA)</option>
+                <option value="Information Technology">Information Technology</option>
+                <option value="Data Science &amp; Analytics">Data Science &amp; Analytics</option>
+              </optgroup>
+              <optgroup label="Pure &amp; Applied Sciences">
+                <option value="Mathematics">Mathematics</option>
+                <option value="Statistics">Statistics</option>
+                <option value="Physics">Physics</option>
+                <option value="Chemistry">Chemistry</option>
+                <option value="Botany">Botany</option>
+                <option value="Zoology">Zoology</option>
+                <option value="Microbiology">Microbiology</option>
+                <option value="Biotechnology">Biotechnology</option>
+                <option value="Environmental Science">Environmental Science</option>
+                <option value="Geography">Geography</option>
+              </optgroup>
+              <optgroup label="Commerce &amp; Management">
+                <option value="Commerce">Commerce</option>
+                <option value="Economics">Economics</option>
+                <option value="Business Administration (BBA/MBA)">Business Administration (BBA/MBA)</option>
+                <option value="Management Studies">Management Studies</option>
+              </optgroup>
+              <optgroup label="Humanities &amp; Social Sciences">
+                <option value="English">English</option>
+                <option value="Tamil">Tamil</option>
+                <option value="History">History</option>
+                <option value="Political Science">Political Science</option>
+                <option value="Public Administration">Public Administration</option>
+                <option value="Social Work">Social Work</option>
+                <option value="Psychology">Psychology</option>
+                <option value="Philosophy">Philosophy</option>
+                <option value="Journalism &amp; Mass Communication">Journalism &amp; Mass Communication</option>
+                <option value="Visual Communication">Visual Communication</option>
+                <option value="Library &amp; Information Science">Library &amp; Information Science</option>
+              </optgroup>
+              <option value="Other">Other</option>
+            </select>
+            <span class="field-error" id="err-rev_department"></span>
+          </div>
+
+          <div class="form-field form-span-2">
+            <label class="form-label" for="rev_specialization">
+              Specialized In<span class="form-required">*</span>
+            </label>
+            <input
+              class="form-input"
+              type="text"
+              id="rev_specialization"
+              name="specialization"
+              maxlength="200"
+              placeholder="e.g., Machine Learning, Natural Language Processing"
+              required
+            />
+            <span class="field-error" id="err-rev_specialization"></span>
+          </div>
+
+          <div class="form-field">
+            <label class="form-label" for="rev_email">
+              College Email<span class="form-required">*</span>
+            </label>
+            <input
+              class="form-input"
+              type="email"
+              id="rev_email"
+              name="college_email"
+              maxlength="150"
+              placeholder="professor@mcc.edu.in"
+              required
+            />
+            <span class="field-error" id="err-rev_email"></span>
+          </div>
+
+          <div class="form-field">
+            <label class="form-label" for="rev_phone">
+              Phone Number<span class="form-required">*</span>
+            </label>
+            <input
+              class="form-input"
+              type="tel"
+              id="rev_phone"
+              name="phone"
+              inputmode="numeric"
+              maxlength="10"
+              placeholder="10-digit mobile (e.g., 9876543210)"
+              required
+            />
+            <span class="field-error" id="err-rev_phone"></span>
+          </div>
+        </div>
+
+        <div class="modal-dialog__footer">
+          <button type="button" class="btn btn--outline-navy" id="cancel-add-reviewer-btn">
+            Cancel
+          </button>
+          <button type="submit" class="btn btn--gold" id="submit-add-reviewer-btn">
+            Add
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Assign Reviewer Modal Popup (Department & Specialization Filters + Deadline) -->
+  <div class="modal-backdrop" id="assign-reviewer-modal" role="presentation" hidden>
+    <div
+      class="modal-dialog"
+      style="max-width: 880px;"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="assign-reviewer-modal-title"
+    >
+      <div class="modal-dialog__head">
+        <div>
+          <h2 id="assign-reviewer-modal-title" class="modal-dialog__title">Assign Reviewer</h2>
+          <p class="modal-dialog__subtitle" id="assign-paper-subtitle">Select a deadline and reviewer below.</p>
+        </div>
+        <button
+          type="button"
+          class="modal-dialog__close"
+          id="close-assign-modal-btn"
+          aria-label="Close modal"
+        >
+          &times;
+        </button>
+      </div>
+
+      <div class="modal-dialog__body">
+        <div class="alert alert--error" id="modal-assign-error" role="alert" hidden>
+          <svg class="alert__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10" />
+            <line x1="12" y1="8" x2="12" y2="12" />
+            <line x1="12" y1="16" x2="12.01" y2="16" />
+          </svg>
+          <span class="alert__text"></span>
+        </div>
+
+        <div class="form-grid" style="grid-template-columns: repeat(3, minmax(0, 1fr)); margin-bottom: 18px;">
+          <div class="form-field">
+            <label class="form-label" for="assign-deadline">
+              Review Deadline<span class="form-required">*</span>
+            </label>
+            <input
+              class="form-input"
+              type="date"
+              id="assign-deadline"
+              required
+            />
+          </div>
+
+          <div class="form-field">
+            <label class="form-label" for="assign-filter-dept">Filter by Department</label>
+            <select class="form-select" id="assign-filter-dept">
+              <option value="">All Departments</option>
+            </select>
+          </div>
+
+          <div class="form-field">
+            <label class="form-label" for="assign-filter-spec">Filter by Specialized In</label>
+            <input
+              class="form-input"
+              type="search"
+              id="assign-filter-spec"
+              placeholder="e.g., AI, Finance, Optics..."
+            />
+          </div>
+        </div>
+
+        <div id="assign-reviewers-empty" class="empty-state" style="padding: 32px 16px;" hidden>
+          <p class="empty-state__desc" style="margin-bottom: 0;">No reviewers match the selected filters.</p>
+        </div>
+
+        <div id="assign-reviewers-table-wrap" class="table-responsive" style="border: 1px solid var(--border); border-radius: 8px;">
+          <table class="papers-table" style="min-width: 640px;">
+            <thead>
+              <tr>
+                <th scope="col">Reviewer</th>
+                <th scope="col">Department</th>
+                <th scope="col">Specialized In</th>
+                <th scope="col">Action</th>
+              </tr>
+            </thead>
+            <tbody id="assign-reviewers-tbody"></tbody>
+          </table>
+        </div>
+
+        <div class="modal-dialog__footer">
+          <button type="button" class="btn btn--outline-navy" id="cancel-assign-modal-btn">
+            Close
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Managing Editor Login Notification Toast (shown on dashboard entry for reviewer approvals) -->
+  <div class="ed-entry-toast" id="ed-entry-toast" role="status" aria-live="polite" hidden>
+    <div class="ed-entry-toast__head">
+      <div class="ed-entry-toast__badge">Approved by Reviewer</div>
+      <button type="button" class="ed-entry-toast__close" id="ed-entry-toast-close" aria-label="Dismiss notification">&times;</button>
+    </div>
+    <p class="ed-entry-toast__msg" id="ed-entry-toast-msg"></p>
+    <div class="ed-entry-toast__actions">
+      <a href="#" class="btn btn--gold btn--xs" id="ed-entry-toast-cta">Review &amp; Publish</a>
+    </div>
+  </div>
+
+  <script src="/js/inline-change-password.js"></script>
+  <script src="/js/editor-dashboard.js"></script>
+</body>
+</html>

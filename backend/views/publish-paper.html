@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Review &amp; Publish — The Campus Scholar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="/css/styles.css" />
+  <link rel="stylesheet" href="/css/dashboard-theme.css" />
+</head>
+<body class="publish-page-body">
+  <header class="site-header">
+    <div class="container header__inner" style="max-width: 1420px;">
+      <a href="/editor-dashboard" class="brand">
+        <span class="logo-frame">
+          <img src="/assets/college-logo.png" alt="Madras Christian College crest logo" width="54" height="54" />
+        </span>
+        <span class="brand__text">
+          <span class="brand__title">The Campus Scholar</span>
+          <span class="brand__sub">Managing Editor &middot; Review &amp; Publish</span>
+        </span>
+      </a>
+      <div class="header__auth">
+        <a href="/editor-dashboard" class="btn btn--outline-white btn--sm">&larr; Back to Submitted Papers</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="publish-workspace">
+    <div class="container" style="max-width: 1420px;">
+      <div class="publish-top-bar">
+        <div>
+          <span class="sj-page-rule"></span>
+          <h1 class="sj-page-title" id="pub-screen-heading">Review &amp; Publish Manuscript</h1>
+          <p class="sj-page-subtitle" id="pub-approval-audit">Loading approval audit details...</p>
+        </div>
+        <div class="publish-top-badges">
+          <span class="sj-badge sj-badge--version" id="pub-ver-badge">Version —</span>
+          <span class="status-badge status-badge--ready_to_publish" id="pub-status-badge">Ready to Publish</span>
+        </div>
+      </div>
+
+      <div class="alert alert--success" id="pub-success" role="status" hidden>
+        <span class="alert__text" id="pub-success-text"></span>
+        <div class="publish-success-links" id="pub-success-links" style="margin-left:auto;display:flex;gap:8px;flex-wrap:wrap;" hidden>
+          <a href="#" id="pub-view-article-btn" class="btn btn--gold btn--xs" target="_blank" rel="noopener noreferrer">Open Published Page</a>
+          <a href="#" id="pub-download-cover-btn" class="btn btn--blue btn--xs">Download PDF (with Cover)</a>
+        </div>
+      </div>
+
+      <div class="alert alert--error" id="pub-error" role="alert" hidden>
+        <span class="alert__text" id="pub-error-text"></span>
+      </div>
+
+      <div id="pub-loading" class="sj-table-card" style="padding: 28px;">
+        <div class="sj-skeleton sj-skeleton--title" style="margin-bottom:14px;"></div>
+        <div class="sj-skeleton sj-skeleton--bar"></div>
+      </div>
+
+      <div class="publish-grid" id="pub-workspace-grid" hidden>
+        <!-- Left: Approved PDF Preview -->
+        <section class="publish-pdf-card" aria-label="Approved manuscript PDF preview">
+          <div class="publish-pdf-card__head">
+            <div>
+              <strong>Approved Manuscript PDF Preview</strong>
+              <span class="publish-pdf-card__sub" id="pub-pdf-filename">Original approved version (unchanged body)</span>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <a href="#" id="pub-open-raw-pdf" target="_blank" rel="noopener noreferrer" class="btn btn--outline-navy btn--xs">Open in New Tab</a>
+              <a href="#" id="pub-dl-raw-pdf" class="btn btn--outline-blue btn--xs">Download Approved PDF</a>
+            </div>
+          </div>
+          <iframe id="pub-pdf-iframe" class="publish-pdf-iframe" title="Approved manuscript PDF preview"></iframe>
+        </section>
+
+        <!-- Right: Editable Metadata Form, Checklist & Actions -->
+        <section class="publish-form-card" aria-label="Publication metadata and checklist">
+          <form id="publish-paper-form" novalidate>
+            <h2 class="publish-form-card__title">Publication Details</h2>
+            <p class="publish-form-card__sub">Verify and refine metadata below before generating the journal cover page and publishing.</p>
+
+            <div class="form-grid" style="margin-top: 14px;">
+              <div class="form-field form-span-2">
+                <label class="form-label" for="pub_title">Title<span class="form-required">*</span></label>
+                <input class="form-input" type="text" id="pub_title" name="title" maxlength="300" required />
+              </div>
+
+              <div class="form-field form-span-2">
+                <label class="form-label" for="pub_authors">Authors<span class="form-required">*</span></label>
+                <input class="form-input" type="text" id="pub_authors" name="authors" maxlength="400" placeholder="e.g., A. Student, B. Coauthor" required />
+              </div>
+
+              <div class="form-field">
+                <label class="form-label" for="pub_department">Department<span class="form-required">*</span></label>
+                <input class="form-input" type="text" id="pub_department" name="department" maxlength="200" required />
+              </div>
+
+              <div class="form-field">
+                <label class="form-label" for="pub_affiliations">Affiliations<span class="form-required">*</span></label>
+                <input class="form-input" type="text" id="pub_affiliations" name="affiliations" maxlength="400" required />
+              </div>
+
+              <div class="form-field form-span-2">
+                <label class="form-label" for="pub_abstract">Abstract<span class="form-required">*</span></label>
+                <textarea class="form-textarea" id="pub_abstract" name="abstract" rows="5" maxlength="10000" required></textarea>
+              </div>
+
+              <div class="form-field form-span-2">
+                <label class="form-label" for="pub_keywords">Keywords<span class="form-required">*</span></label>
+                <input class="form-input" type="text" id="pub_keywords" name="keywords" maxlength="300" placeholder="Comma-separated keywords" required />
+              </div>
+
+              <div class="form-field">
+                <label class="form-label" for="pub_doi">DOI <span class="pub-optional-tag">(Optional)</span></label>
+                <input class="form-input" type="text" id="pub_doi" name="doi" maxlength="150" placeholder="e.g., 10.xxxx/demo.2026" />
+              </div>
+
+              <div class="form-field">
+                <label class="form-label" for="pub_copyright">Copyright <span class="pub-optional-tag">(Optional)</span></label>
+                <input class="form-input" type="text" id="pub_copyright" name="copyright" maxlength="255" placeholder="e.g., Demo / Authors retain rights" />
+              </div>
+            </div>
+
+            <div class="pub-checklist-card">
+              <div class="pub-checklist-card__title">Pre-Publish Verification Checklist</div>
+              <label class="pub-check-item">
+                <input type="checkbox" id="chk-details" />
+                <span>Title, authors, department, affiliations, abstract, and keywords are correct.</span>
+              </label>
+              <label class="pub-check-item">
+                <input type="checkbox" id="chk-version" />
+                <span>Confirmed this is the reviewer-approved version (<strong id="chk-ver-label">v1</strong>).</span>
+              </label>
+              <label class="pub-check-item">
+                <input type="checkbox" id="chk-pdf" />
+                <span>The approved PDF renders properly in the preview without blank or broken pages.</span>
+              </label>
+            </div>
+
+            <div class="pub-form-actions">
+              <button type="button" class="btn btn--outline-navy" id="open-sendback-btn">Send Back</button>
+              <button type="submit" class="btn btn--gold" id="publish-submit-btn" disabled>Publish Manuscript</button>
+            </div>
+          </form>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <!-- Send Back Modal (Requires Managing Editor Comment) -->
+  <div class="modal-backdrop" id="sendback-modal" role="presentation" hidden>
+    <div class="modal-dialog" style="max-width: 500px;" role="dialog" aria-modal="true" aria-labelledby="sendback-modal-title">
+      <div class="modal-dialog__head">
+        <div>
+          <h2 id="sendback-modal-title" class="modal-dialog__title">Send Manuscript Back</h2>
+          <p class="modal-dialog__subtitle">Explain what needs attention before publication.</p>
+        </div>
+        <button type="button" class="modal-dialog__close" id="close-sendback-btn" aria-label="Close modal">&times;</button>
+      </div>
+
+      <form id="sendback-form" class="modal-dialog__body" novalidate>
+        <div class="alert alert--error" id="sendback-error" role="alert" hidden>
+          <span class="alert__text" id="sendback-error-text"></span>
+        </div>
+
+        <div class="form-field">
+          <label class="form-label" for="sendback-comment">Editorial Comment<span class="form-required">*</span></label>
+          <textarea class="form-textarea" id="sendback-comment" rows="4" maxlength="2000" placeholder="Enter specific changes or corrections needed..." required></textarea>
+        </div>
+
+        <div class="modal-dialog__footer">
+          <button type="button" class="btn btn--outline-navy btn--sm" id="cancel-sendback-btn">Cancel</button>
+          <button type="submit" class="btn btn--gold btn--sm" id="confirm-sendback-btn">Confirm Send Back</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="/js/publish-paper.js"></script>
+</body>
+</html>

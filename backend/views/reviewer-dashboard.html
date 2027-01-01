@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reviewer Dashboard — The Campus Scholar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="/css/styles.css" />
+  <link rel="stylesheet" href="/css/dashboard-theme.css" />
+</head>
+<body class="has-sidebar">
+  <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+  <div class="author-layout">
+    <aside class="author-sidebar" id="rev-sidebar" aria-label="Reviewer menu">
+      <div class="author-sidebar__brand">
+        <a href="http://localhost:3000" class="author-sidebar__brand-link">
+          <span class="logo-frame logo-frame--sm">
+            <img src="/assets/college-logo.png" alt="Madras Christian College crest logo" width="40" height="40" />
+          </span>
+          <span class="author-sidebar__brand-text">
+            <span class="author-sidebar__title">The Campus Scholar</span>
+            <span class="author-sidebar__sub">Reviewer Portal</span>
+          </span>
+        </a>
+        <button type="button" class="sidebar-collapse-btn" id="sidebar-collapse-btn" title="Collapse sidebar" aria-label="Collapse or expand sidebar" aria-expanded="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="15 18 9 12 15 6" />
+          </svg>
+        </button>
+        <button type="button" class="left-drawer__close" id="sidebar-close" aria-label="Close menu">&times;</button>
+      </div>
+
+      <div class="author-sidebar__user">
+        <span class="author-sidebar__avatar" id="rev-avatar">R</span>
+        <div class="author-sidebar__user-info">
+          <span class="author-sidebar__user-name" id="rev-name">Reviewer</span>
+          <span class="author-sidebar__user-meta">Peer Reviewer</span>
+        </div>
+      </div>
+
+      <nav class="author-sidebar__nav" aria-label="Reviewer navigation">
+        <button
+          type="button"
+          class="author-sidebar__link rev-nav-btn is-active"
+          data-tab="papers"
+          title="Assigned Papers"
+          aria-current="page"
+        >
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+            <polyline points="14 2 14 8 20 8" />
+            <line x1="16" y1="13" x2="8" y2="13" />
+            <line x1="16" y1="17" x2="8" y2="17" />
+          </svg>
+          <span>Assigned Papers</span>
+        </button>
+        <button
+          type="button"
+          class="author-sidebar__link rev-nav-btn rev-nav-btn--workspace"
+          id="nav-review-workspace-btn"
+          data-tab="workspace"
+          title="Review Workspace"
+        >
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+            <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+          </svg>
+          <span class="rev-nav-workspace__text">
+            <span class="rev-nav-workspace__label">Review Workspace</span>
+            <span class="rev-nav-workspace__sub" id="rev-nav-workspace-sub" hidden></span>
+          </span>
+        </button>
+        <button
+          type="button"
+          class="author-sidebar__link rev-nav-btn"
+          data-tab="compare"
+          title="Compare PDFs"
+        >
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="4" width="8" height="16" rx="1.5" />
+            <rect x="13" y="4" width="8" height="16" rx="1.5" />
+            <line x1="6" y1="9" x2="8" y2="9" />
+            <line x1="6" y1="13" x2="8" y2="13" />
+            <line x1="16" y1="9" x2="18" y2="9" />
+            <line x1="16" y1="13" x2="18" y2="13" />
+          </svg>
+          <span>Compare PDFs</span>
+        </button>
+        <button
+          type="button"
+          class="author-sidebar__link rev-nav-btn"
+          data-tab="password"
+          title="Change Password"
+        >
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+            <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+          </svg>
+          <span>Change Password</span>
+        </button>
+      </nav>
+
+      <div class="author-sidebar__footer">
+        <form method="POST" action="/logout" class="logout-form" style="width:100%;">
+          <button type="submit" class="author-sidebar__logout" title="Logout">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+              <polyline points="16 17 21 12 16 7" />
+              <line x1="21" y1="12" x2="9" y2="12" />
+            </svg>
+            <span>Logout</span>
+          </button>
+        </form>
+      </div>
+    </aside>
+
+    <div class="author-main">
+      <header class="editor-topbar">
+        <div class="editor-topbar__left">
+          <button type="button" class="editor-topbar__menu" id="sidebar-toggle" aria-label="Open menu">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <line x1="3" y1="12" x2="21" y2="12" />
+              <line x1="3" y1="18" x2="21" y2="18" />
+            </svg>
+          </button>
+          <div>
+            <h1 class="editor-topbar__title" id="rev-page-title">Assigned Papers</h1>
+            <p class="editor-topbar__sub" id="rev-sub">Welcome</p>
+          </div>
+        </div>
+      </header>
+
+      <main class="editor-content">
+        <!-- Tab 1: Assigned Papers -->
+        <section id="panel-rev-papers" class="editor-panel" aria-label="Assigned papers">
+          <!-- Clickable Summary Cards (real data from /api/reviewer/papers) -->
+          <div class="sj-stats-grid" role="group" aria-label="Filter assigned manuscripts">
+            <button type="button" class="sj-stat-card is-active" data-rev-filter="all" aria-pressed="true">
+              <div class="sj-stat-card__top">
+                <span class="sj-stat-card__label">Assigned</span>
+                <span class="sj-stat-card__icon" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                </span>
+              </div>
+              <span class="sj-stat-card__value" id="rev-stat-total">—</span>
+              <span class="sj-stat-card__hint">All assigned papers</span>
+            </button>
+
+            <button type="button" class="sj-stat-card sj-stat-card--action" data-rev-filter="due_soon" aria-pressed="false">
+              <div class="sj-stat-card__top">
+                <span class="sj-stat-card__label">Due Soon</span>
+                <span class="sj-stat-card__icon" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                </span>
+              </div>
+              <span class="sj-stat-card__value" id="rev-stat-due">—</span>
+              <span class="sj-stat-card__hint">Due in 7 days or overdue</span>
+            </button>
+
+            <button type="button" class="sj-stat-card sj-stat-card--review" data-rev-filter="new_revision" aria-pressed="false">
+              <div class="sj-stat-card__top">
+                <span class="sj-stat-card__label">Revisions</span>
+                <span class="sj-stat-card__icon" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><polyline points="3 3 3 8 8 8"/></svg>
+                </span>
+              </div>
+              <span class="sj-stat-card__value" id="rev-stat-revisions">—</span>
+              <span class="sj-stat-card__hint">Updated versions arrived</span>
+            </button>
+
+            <button type="button" class="sj-stat-card sj-stat-card--done" data-rev-filter="open_comments" aria-pressed="false">
+              <div class="sj-stat-card__top">
+                <span class="sj-stat-card__label">Open Comments</span>
+                <span class="sj-stat-card__icon" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                </span>
+              </div>
+              <span class="sj-stat-card__value" id="rev-stat-open">—</span>
+              <span class="sj-stat-card__hint">Papers with open notes</span>
+            </button>
+          </div>
+
+          <div class="sj-filter-bar" id="rev-filter-bar" hidden>
+            <span>Showing <strong id="rev-filter-label">All Assigned</strong> (<span id="rev-filter-count">0</span>)</span>
+            <button type="button" class="sj-filter-clear" id="rev-filter-clear">Show all papers</button>
+          </div>
+
+          <div class="sj-table-card">
+            <div id="rev-loading" style="padding: 20px;">
+              <div class="sj-skeleton sj-skeleton--title" style="margin-bottom:12px;"></div>
+              <div class="sj-skeleton sj-skeleton--bar"></div>
+            </div>
+            <div id="rev-empty" class="sj-empty" style="border:none;border-radius:0;" hidden>
+              <h2 class="sj-empty__title">No assigned manuscripts yet</h2>
+              <p class="sj-empty__desc" style="margin-bottom:0;">Papers assigned to you and accepted by email will appear here.</p>
+            </div>
+            <div id="rev-filtered-empty" class="sj-empty" style="border:none;border-radius:0;" hidden>
+              <h2 class="sj-empty__title">No papers match this filter</h2>
+              <p class="sj-empty__desc">Select another summary card above to view your other assignments.</p>
+              <button type="button" class="btn btn--outline-blue btn--sm" id="rev-empty-reset">Show All Papers</button>
+            </div>
+            <div id="rev-table-wrap" class="table-responsive table-responsive--fit" hidden>
+              <table class="papers-table papers-table--fit sj-table">
+                <thead>
+                  <tr>
+                    <th>Title</th>
+                    <th>Subject Area</th>
+                    <th>Version</th>
+                    <th>Review Deadline</th>
+                    <th>Status</th>
+                    <th>Comments</th>
+                    <th>Manuscript PDF</th>
+                  </tr>
+                </thead>
+                <tbody id="rev-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- Fallback picker when Review Workspace has no remembered or still-assigned paper -->
+        <section id="panel-rev-workspace-empty" class="editor-panel" aria-labelledby="ws-empty-heading" hidden>
+          <div class="portal-card portal-card--compact" style="max-width: 720px;">
+            <div class="portal-card__header" style="margin-bottom: 16px;">
+              <h2 id="ws-empty-heading" style="font-size: 1.28rem; margin-bottom: 4px;">Choose a paper to review</h2>
+              <p class="portal-card__subtitle" id="rev-ws-empty-sub">
+                Select one of your assigned manuscripts below to open it in the Review Workspace.
+              </p>
+            </div>
+            <div id="rev-ws-picker-list" class="rev-ws-picker-list"></div>
+          </div>
+        </section>
+
+        <!-- Inline PDF.js Review Manuscript Workspace (100vh two-column layout) -->
+        <section id="panel-rev-viewer" class="editor-panel review-workspace-panel" aria-label="PDF review workspace" hidden>
+          <div class="review-workspace-grid" id="review-workspace-grid">
+            <!-- Left Column: Full-height PDF Viewer, Side-by-Side, Version Merge & Bottom-Right Toast -->
+            <div class="review-left-col" id="review-left-col">
+              <button type="button" class="rev-reopen-panel-btn" id="reopen-panel-btn" title="Open review panel" aria-label="Open review panel" aria-hidden="true" tabindex="-1">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="3" width="18" height="18" rx="2" />
+                  <line x1="15" y1="3" x2="15" y2="21" />
+                  <polyline points="11 9 8 12 11 15" />
+                </svg>
+                <span>Panel</span>
+              </button>
+
+              <button type="button" class="rev-focus-exit-pill" id="focus-exit-pill" title="Exit focus mode (Esc)" aria-label="Exit focus mode">
+                <span>Exit Focus</span>
+                <kbd>Esc</kbd>
+              </button>
+
+              <!-- Single PDF.js Viewer -->
+              <div class="review-pdf-pane" id="review-single-pdf-pane">
+                <div class="pdfjs-toolbar" role="toolbar" aria-label="PDF controls">
+                  <div class="pdfjs-toolbar__group">
+                    <button type="button" class="pdfjs-btn" id="pdfjs-prev" title="Previous page" aria-label="Previous page">&#8249;</button>
+                    <input type="number" class="pdfjs-page-input" id="pdfjs-page-input" min="1" value="1" aria-label="Current page number" />
+                    <span class="pdfjs-page-total" id="pdfjs-page-total">/ —</span>
+                    <button type="button" class="pdfjs-btn" id="pdfjs-next" title="Next page" aria-label="Next page">&#8250;</button>
+                  </div>
+
+                  <div class="pdfjs-toolbar__sep"></div>
+
+                  <div class="pdfjs-toolbar__group">
+                    <button type="button" class="pdfjs-btn" id="pdfjs-zoom-out" title="Zoom out" aria-label="Zoom out">&minus;</button>
+                    <span class="pdfjs-zoom-label" id="pdfjs-zoom-label">100%</span>
+                    <button type="button" class="pdfjs-btn" id="pdfjs-zoom-in" title="Zoom in" aria-label="Zoom in">+</button>
+                    <button type="button" class="pdfjs-btn pdfjs-btn--text" id="pdfjs-fit-width" title="Fit to width">Fit width</button>
+                  </div>
+
+                  <div class="pdfjs-toolbar__sep" id="pdfjs-hl-sep" hidden></div>
+
+                  <div class="pdfjs-hl-menu-wrap" id="rev-hl-menu-wrap" hidden>
+                    <button type="button" class="pdfjs-btn pdfjs-btn--hl" id="rev-version-hl-btn" aria-haspopup="menu" aria-expanded="false" title="View highlights from earlier versions or toggle current highlights">
+                      <span>Previous highlights</span>
+                      <span aria-hidden="true">&#9662;</span>
+                    </button>
+                    <div class="pdfjs-hl-menu" id="rev-hl-menu" role="menu" hidden></div>
+                  </div>
+
+                  <div class="pdfjs-toolbar__sep"></div>
+
+                  <div class="pdfjs-toolbar__group" aria-label="Manuscript actions">
+                    <button type="button" class="pdfjs-btn pdfjs-btn--text pdfjs-btn--toolaction" id="rev-viewer-summarize" title="Generate AI summary of this paper" aria-label="Summarize manuscript">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M12 3l1.9 5.8a2 2 0 0 0 1.3 1.3L21 12l-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3L12 3z" />
+                      </svg>
+                      <span>Summarize</span>
+                    </button>
+                    <a class="pdfjs-btn" id="rev-viewer-download" href="#" title="Download PDF" aria-label="Download PDF">
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                        <polyline points="7 10 12 15 17 10" />
+                        <line x1="12" y1="15" x2="12" y2="3" />
+                      </svg>
+                    </a>
+                    <a class="pdfjs-btn" id="rev-viewer-open-tab" href="#" target="_blank" rel="noopener noreferrer" title="Open PDF in new tab" aria-label="Open PDF in new tab">
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                        <polyline points="15 3 21 3 21 9" />
+                        <line x1="10" y1="14" x2="21" y2="3" />
+                      </svg>
+                    </a>
+                  </div>
+
+                  <div class="pdfjs-toolbar__sep"></div>
+
+                  <div class="pdfjs-toolbar__group pdfjs-toolbar__search">
+                    <input type="search" class="pdfjs-search-input" id="pdfjs-search-input" placeholder="Search PDF..." aria-label="Search text inside PDF" />
+                    <span class="pdfjs-search-count" id="pdfjs-search-count" hidden>0/0</span>
+                    <button type="button" class="pdfjs-btn" id="pdfjs-search-prev" title="Previous match" aria-label="Previous search match" hidden>&#8249;</button>
+                    <button type="button" class="pdfjs-btn" id="pdfjs-search-next" title="Next match" aria-label="Next search match" hidden>&#8250;</button>
+                  </div>
+                </div>
+
+                <div class="pdfjs-scroll" id="pdfjs-scroll">
+                  <div class="pdfjs-status" id="pdfjs-status">Loading PDF document…</div>
+                  <div class="pdfjs-pages" id="pdfjs-pages"></div>
+                </div>
+              </div>
+
+              <!-- Side-by-Side Dual PDF.js Viewer (hidden until Side-by-Side toggled) -->
+              <div class="sbs-grid" id="rev-sbs-grid" hidden>
+                <div class="sbs-pane">
+                  <div class="sbs-pane__bar">
+                    <div class="sbs-pane__title">
+                      <span>Old Version</span>
+                      <select id="sbs-old-ver" class="rev-ver-select-bar" aria-label="Old PDF version"></select>
+                    </div>
+                    <div class="sbs-legend">
+                      <span class="sbs-dot sbs-dot--removed"></span>Removed
+                      <span class="sbs-dot sbs-dot--hl"></span>Highlight
+                    </div>
+                  </div>
+                  <div class="pdfjs-scroll" id="sbs-old-scroll">
+                    <div class="pdfjs-status" id="sbs-old-status">Select a version…</div>
+                    <div class="pdfjs-pages" id="sbs-old-pages"></div>
+                  </div>
+                </div>
+                <div class="sbs-pane">
+                  <div class="sbs-pane__bar">
+                    <div class="sbs-pane__title">
+                      <span>New Version</span>
+                      <select id="sbs-new-ver" class="rev-ver-select-bar" aria-label="New PDF version"></select>
+                    </div>
+                    <div class="sbs-legend">
+                      <span class="sbs-dot sbs-dot--added"></span>Added
+                      <span class="sbs-dot sbs-dot--hl"></span>Highlight
+                    </div>
+                  </div>
+                  <div class="pdfjs-scroll" id="sbs-new-scroll">
+                    <div class="pdfjs-status" id="sbs-new-status">Select a version…</div>
+                    <div class="pdfjs-pages" id="sbs-new-pages"></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Version Merge Document View (shown when Versions tab compares v1 & v2) -->
+              <div class="vm-pane" id="rev-merge-pane" hidden>
+                <div class="vm-top-bar">
+                  <div class="vm-legend" aria-label="Merge colour legend">
+                    <span class="vm-legend__item"><i class="vm-swatch vm-swatch--changed"></i>Changed</span>
+                    <span class="vm-legend__item"><i class="vm-swatch vm-swatch--not_changed"></i>Not changed</span>
+                    <span class="vm-legend__item"><i class="vm-swatch vm-swatch--needs_check"></i>Needs check</span>
+                    <span class="vm-legend__item"><i class="vm-swatch vm-swatch--other_change"></i>Other changes</span>
+                    <span class="vm-legend__item"><i class="vm-swatch vm-swatch--removed"></i><span style="text-decoration:line-through;color:#64748B;">Removed text</span></span>
+                  </div>
+                  <div class="vm-anim-controls">
+                    <button type="button" class="btn btn--outline-navy btn--xs" id="vm-skip-btn" hidden>Skip</button>
+                    <button type="button" class="btn btn--outline-blue btn--xs" id="vm-replay-btn" hidden>Replay</button>
+                    <button type="button" class="btn btn--outline-navy btn--xs" id="vm-exit-btn">Back to PDF</button>
+                  </div>
+                </div>
+
+                <div class="vm-scroll" id="vm-scroll">
+                  <div class="vm-stage" id="vm-stage" hidden>
+                    <div class="vm-slide-layer" id="vm-slide-layer" aria-hidden="true" hidden>
+                      <div class="vm-slide-card vm-slide-card--old" id="vm-slide-old">
+                        <span class="vm-slide-badge" id="vm-slide-old-lbl">v1</span>
+                        <canvas id="vm-slide-old-canvas"></canvas>
+                      </div>
+                      <div class="vm-slide-card vm-slide-card--new" id="vm-slide-new">
+                        <span class="vm-slide-badge vm-slide-badge--new" id="vm-slide-new-lbl">v2</span>
+                        <canvas id="vm-slide-new-canvas"></canvas>
+                      </div>
+                    </div>
+                    <div class="vm-status" id="vm-status">Click Compare in the Versions tab to merge two versions.</div>
+                    <div class="vm-pages" id="vm-pages"></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Unseen New Version Toast (bottom-right of PDF area, 6s auto-dismiss, pauses on hover/focus) -->
+              <div class="rev-version-toast" id="rev-version-toast" role="status" aria-live="polite" hidden>
+                <div class="rev-version-toast__head">
+                  <div class="rev-version-toast__copy">
+                    <strong id="rev-toast-title">New version arrived</strong>
+                    <p id="rev-toast-summary"></p>
+                  </div>
+                  <button type="button" class="rev-version-toast__close" id="rev-toast-close-btn" title="Dismiss notification" aria-label="Dismiss new version notification">&times;</button>
+                </div>
+                <div class="rev-version-toast__actions">
+                  <button type="button" class="btn btn--outline-navy btn--xs rev-ctrl" id="rev-toast-view-btn">View changes</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="rev-drawer-backdrop" id="review-drawer-backdrop" hidden></div>
+
+            <!-- Right Column (~360px, collapsible / slide-over drawer below 1100px) -->
+            <aside class="review-comments-pane" id="review-comments-pane" aria-label="Review details, comments and versions">
+              <div class="rev-side-head">
+                <!-- Row 1: Back on left, Focus and Collapse icons on right -->
+                <div class="rev-side-row1">
+                  <button type="button" class="btn btn--ghost-navy rev-ctrl" id="rev-viewer-back" title="Back to Assigned Papers" aria-label="Back to Assigned Papers">
+                    &larr; Back
+                  </button>
+                  <div class="rev-side-row1__icons">
+                    <button type="button" class="btn btn--outline-navy rev-icon-btn" id="toggle-focus-btn" title="Focus mode (Esc to exit)" aria-label="Toggle focus mode" aria-pressed="false">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="15 3 21 3 21 9" />
+                        <polyline points="9 21 3 21 3 15" />
+                        <line x1="21" y1="3" x2="14" y2="10" />
+                        <line x1="3" y1="21" x2="10" y2="14" />
+                      </svg>
+                    </button>
+                    <button type="button" class="btn btn--outline-navy rev-icon-btn" id="toggle-panel-btn" title="Collapse panel" aria-label="Collapse review panel" aria-expanded="true">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect x="3" y="3" width="18" height="18" rx="2" />
+                        <line x1="15" y1="3" x2="15" y2="21" />
+                        <polyline points="10 9 13 12 10 15" />
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Title (max 2 lines), subject and due date -->
+                <div class="rev-side-row2">
+                  <h2 class="rev-side-title" id="rev-viewer-title">Manuscript</h2>
+                  <div class="rev-side-meta" id="rev-viewer-meta">—</div>
+                </div>
+
+                <!-- Row 2: Single Version selector ("Version N (Latest)") + Compare button -->
+                <div class="rev-side-row3" id="rev-side-row3">
+                  <div class="rev-ver-wrap" id="rev-ver-wrap">
+                    <select id="rev-viewer-version-select" class="rev-ver-select-compact" aria-label="Select version to view" title="Switch PDF and comment version"></select>
+                    <span class="rev-ver-dot" id="rev-ver-unseen-dot" title="New unseen version" hidden></span>
+                  </div>
+                  <button type="button" class="btn btn--outline-navy rev-ctrl" id="toggle-sbs-btn" title="Compare versions side by side" aria-label="Compare versions side by side" hidden>
+                    Compare
+                  </button>
+                </div>
+
+                <!-- Row 3: Final Approval action strip -->
+                <div class="rev-approve-bar" id="rev-approve-bar">
+                  <span class="rev-approve-bar__state" id="rev-approve-state-text">Checking approval status…</span>
+                  <button type="button" class="btn btn--gold btn--xs rev-ctrl" id="rev-final-approve-btn" disabled title="Enable only on latest version when all comments are resolved">
+                    Final Approve
+                  </button>
+                  <a class="btn btn--outline-blue btn--xs rev-ctrl" id="rev-view-published-link" href="#" target="_blank" rel="noopener noreferrer" hidden>
+                    View Article
+                  </a>
+                </div>
+              </div>
+
+              <!-- Editor send-back banner (shown if Managing Editor returned paper) -->
+              <div class="rev-sendback-notice" id="rev-sendback-notice" role="status" hidden>
+                <strong>Returned by Managing Editor:</strong>
+                <span id="rev-sendback-text"></span>
+              </div>
+
+              <!-- Slim notice shown only when viewing an old version -->
+              <div class="rev-old-ver-notice" id="rev-old-version-notice" role="status" hidden>
+                <span>You&rsquo;re viewing an old version.</span>
+                <button type="button" class="rev-old-ver-notice__link" id="rev-go-latest-btn">Go to latest</button>
+              </div>
+
+              <!-- Tabs: Comments (count), Versions & Language -->
+              <div class="rev-pane-tabs" role="tablist">
+                <button type="button" class="rev-pane-tab is-active" data-rev-pane="comments" role="tab" aria-selected="true" id="rev-tab-comments-label">Comments (0)</button>
+                <button type="button" class="rev-pane-tab" data-rev-pane="changes" role="tab" aria-selected="false">Versions</button>
+                <button type="button" class="rev-pane-tab" data-rev-pane="language" role="tab" aria-selected="false" id="rev-tab-lang-label">Language</button>
+              </div>
+
+              <!-- Pane Tab 1: Comments (filter chips + scrollable comment list + pinned bottom composer) -->
+              <div class="rev-pane-view rev-pane-view--comments" id="rev-pane-comments">
+                <div class="rev-filter-chips" id="rev-comment-ver-chips" role="group" aria-label="Filter comments">
+                  <button type="button" class="rev-chip is-active" data-ver-chip="this">On this version (0)</button>
+                  <button type="button" class="rev-chip" data-ver-chip="unresolved">Still open (0)</button>
+                  <button type="button" class="rev-chip" data-ver-chip="all">All (0)</button>
+                </div>
+
+                <div class="rev-comments-ver-note" id="rev-comments-ver-note" hidden></div>
+
+                <div class="alert alert--success" id="rev-comment-success" role="status" style="padding:8px 12px;margin-bottom:8px;font-size:0.8rem;flex-shrink:0;" hidden>
+                  <span class="alert__text"></span>
+                </div>
+                <div class="alert alert--error" id="rev-comment-error" role="alert" style="padding:8px 12px;margin-bottom:8px;font-size:0.8rem;flex-shrink:0;" hidden>
+                  <span class="alert__text"></span>
+                </div>
+
+                <!-- Main scrolling area -->
+                <div class="review-comments-list" id="rev-comments-list">
+                  <p style="font-size:0.84rem;color:var(--text-muted);text-align:center;margin:20px 0;">
+                    Loading comments...
+                  </p>
+                </div>
+
+                <!-- Pinned Bottom Comment Composer -->
+                <div class="rev-composer" id="rev-comment-composer">
+                  <button type="button" class="rev-composer__collapsed" id="rev-composer-collapsed-btn" aria-expanded="false">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M12 20h9" />
+                      <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" />
+                    </svg>
+                    <span id="rev-composer-collapsed-label">Add a comment on page 1…</span>
+                  </button>
+
+                  <form class="review-comment-form" id="rev-comment-form" novalidate hidden>
+                    <div class="rev-composer__meta">
+                      <label class="rev-page-chip" for="rev-comment-page" title="Page number (follows scroll automatically)">
+                        <span>Page</span>
+                        <input type="number" min="1" max="999" id="rev-comment-page" class="rev-page-chip__input" aria-label="Page number" />
+                      </label>
+                      <button type="button" class="page-lock-toggle" id="page-lock-toggle" title="Resume automatic page follow on scroll" hidden>Follow scroll</button>
+                      <span class="page-lock-status" id="page-lock-status">Following scroll</span>
+                    </div>
+
+                    <div class="rev-cat-chips" id="rev-comment-cat-chips" role="radiogroup" aria-label="Comment category">
+                      <button type="button" class="rev-chip is-active" data-cat="General" role="radio" aria-checked="true">General</button>
+                      <button type="button" class="rev-chip" data-cat="Revision Required" role="radio" aria-checked="false">Revision Required</button>
+                      <button type="button" class="rev-chip" data-cat="Strength" role="radio" aria-checked="false">Strength</button>
+                      <button type="button" class="rev-chip" data-cat="Grammar / Formatting" role="radio" aria-checked="false">Grammar / Formatting</button>
+                      <button type="button" class="rev-chip" data-cat="Methodology" role="radio" aria-checked="false">Methodology</button>
+                      <button type="button" class="rev-chip" data-cat="Citation" role="radio" aria-checked="false">Citation</button>
+                    </div>
+                    <input type="hidden" id="rev-comment-category" value="General" />
+
+                    <div class="selected-text-preview" id="selected-text-preview" hidden>
+                      <div class="selected-text-preview__body" id="selected-text-preview-body"></div>
+                      <button type="button" class="selected-text-preview__clear" id="selected-text-clear" title="Remove highlight selection" aria-label="Remove highlight selection">&times;</button>
+                    </div>
+
+                    <textarea
+                      id="rev-comment-text"
+                      class="form-input rev-composer__textarea"
+                      rows="3"
+                      maxlength="2000"
+                      placeholder="Write your comment for the author..."
+                      required
+                    ></textarea>
+
+                    <div class="review-comment-form__btns">
+                      <button type="button" class="btn btn--ghost-navy rev-ctrl" id="rev-comment-clear" title="Collapse comment box (keeps your draft)">
+                        Cancel
+                      </button>
+                      <button type="submit" class="btn btn--gold rev-ctrl" id="rev-comment-submit" style="flex:1;" disabled>
+                        Post comment
+                      </button>
+                    </div>
+                  </form>
+                </div>
+              </div>
+
+              <!-- Pane Tab 2: Versions list (newest first) + Compare any two versions -->
+              <div class="rev-pane-view" id="rev-pane-changes" hidden>
+                <div class="versions-history-list" id="versions-history-list"></div>
+                <div class="diff-controls">
+                  <select id="diff-from-ver" class="rev-ver-select-compact" aria-label="Older version to compare" title="Choose base version"></select>
+                  <span style="font-size:0.78rem;color:var(--text-muted);font-weight:700;">&rarr;</span>
+                  <select id="diff-to-ver" class="rev-ver-select-compact" aria-label="Newer version to compare" title="Choose comparison version"></select>
+                  <button type="button" class="btn btn--outline-navy rev-ctrl" id="diff-run-btn" style="padding:0 10px;">Compare</button>
+                  <button type="button" class="btn btn--ghost-navy rev-ctrl" id="versions-view-changes-btn" style="padding:0 8px;">View changes</button>
+                </div>
+                <div class="diff-summary-row" id="diff-summary-row" hidden></div>
+                <div class="diff-list" id="diff-list">
+                  <p style="font-size:0.82rem;color:var(--text-muted);text-align:center;margin:20px 0;">
+                    Choose any two versions and click Compare to merge them and verify reviewer comments.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Pane Tab 3: Grammar & Spelling Checker (Harper & LanguageTool) -->
+              <div class="rev-pane-view rev-pane-view--language" id="rev-pane-language" hidden>
+                <div class="lang-engine-row">
+                  <label class="lang-engine-row__lbl" for="lang-engine-select">Engine</label>
+                  <select id="lang-engine-select" class="rev-ver-select-compact" aria-label="Grammar and spelling engine">
+                    <option value="harper">Harper (Offline)</option>
+                    <option value="languagetool">LanguageTool (Docker)</option>
+                  </select>
+                </div>
+
+                <div class="lang-actions-row">
+                  <button type="button" class="btn btn--outline-navy rev-ctrl" id="lang-check-page-btn" style="flex:1;">Check this page</button>
+                  <button type="button" class="btn btn--outline-navy rev-ctrl" id="lang-check-all-btn" style="flex:1;">Check whole paper</button>
+                </div>
+
+                <div class="lang-progress-box" id="lang-progress-box" hidden>
+                  <div class="lang-progress-box__top">
+                    <span id="lang-progress-text">Checking page 1…</span>
+                    <button type="button" class="btn btn--ghost-navy rev-ctrl" id="lang-cancel-btn" style="height:28px;min-height:28px;padding:0 8px;font-size:0.75rem;">Cancel</button>
+                  </div>
+                  <div class="lang-progress-track">
+                    <div class="lang-progress-fill" id="lang-progress-fill" style="width:0%;"></div>
+                  </div>
+                </div>
+
+                <div class="rev-filter-chips" id="lang-filter-chips" role="group" aria-label="Filter language issues">
+                  <button type="button" class="rev-chip is-active" data-lang-filter="all">All (0)</button>
+                  <button type="button" class="rev-chip" data-lang-filter="spelling">Spelling (0)</button>
+                  <button type="button" class="rev-chip" data-lang-filter="grammar">Grammar (0)</button>
+                </div>
+
+                <div class="lang-likely-row">
+                  <label class="lang-likely-toggle" for="lang-likely-only">
+                    <input type="checkbox" id="lang-likely-only" checked />
+                    <span>Likely mistakes only</span>
+                  </label>
+                  <button type="button" class="lang-likely-hint" id="lang-hidden-count-btn" hidden></button>
+                </div>
+
+                <div class="lang-dict-bar" id="lang-dict-bar" hidden>
+                  <span class="lang-dict-bar__lbl">Dictionary:</span>
+                  <div class="lang-dict-bar__chips" id="lang-dict-chips"></div>
+                </div>
+
+                <div class="lang-alert lang-alert--warn" id="lang-unavailable-box" role="alert" hidden></div>
+                <div class="lang-alert lang-alert--info" id="lang-scanned-note" role="status" hidden></div>
+
+                <div class="lang-issues-list" id="lang-issues-list">
+                  <p class="lang-empty-state" id="lang-empty-state">
+                    Click <strong>Check this page</strong> or <strong>Check whole paper</strong> to scan for spelling and grammar mistakes.
+                  </p>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <!-- Tab 2: Compare PDFs -->
+        <section id="panel-rev-compare" class="editor-panel" aria-labelledby="compare-heading" hidden>
+          <div class="portal-card portal-card--compact">
+            <div class="portal-card__header" style="margin-bottom: 18px;">
+              <h2 id="compare-heading" style="font-size: 1.28rem; margin-bottom: 4px;">Compare Two PDFs</h2>
+              <p class="portal-card__subtitle">
+                Upload two PDF files to check whether they are identical and measure their exact text similarity percentage (max 10 MB each).
+              </p>
+            </div>
+
+            <div class="alert alert--error" id="compare-error" role="alert" hidden>
+              <svg class="alert__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10" />
+                <line x1="12" y1="8" x2="12" y2="12" />
+                <line x1="12" y1="16" x2="12.01" y2="16" />
+              </svg>
+              <span class="alert__text"></span>
+            </div>
+
+            <form id="compare-form" novalidate>
+              <div class="compare-grid">
+                <!-- PDF Document 1 -->
+                <div class="compare-slot">
+                  <div class="compare-slot__head">
+                    <span class="compare-slot__label">PDF Document 1</span>
+                    <button type="button" class="compare-slot__clear" id="clear-pdf-a" hidden>Remove</button>
+                  </div>
+
+                  <div class="form-field" id="compare-assigned-wrap" style="margin-bottom: 10px;" hidden>
+                    <label class="form-label" for="compare-paper-a" style="font-size: 0.78rem; margin-bottom: 4px;">
+                      Use an assigned paper (optional)
+                    </label>
+                    <select class="form-select" id="compare-paper-a" style="padding: 8px 34px 8px 10px; font-size: 0.86rem;">
+                      <option value="">— Or upload a PDF below —</option>
+                    </select>
+                  </div>
+
+                  <label class="compare-dropzone" id="dropzone-a" for="pdf-a-input">
+                    <input type="file" id="pdf-a-input" name="pdf_a" accept=".pdf,application/pdf" hidden />
+                    <svg class="compare-dropzone__icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                      <polyline points="14 2 14 8 20 8" />
+                      <line x1="12" y1="18" x2="12" y2="12" />
+                      <polyline points="9 15 12 12 15 15" />
+                    </svg>
+                    <span class="compare-dropzone__title" id="label-pdf-a">Choose PDF 1 or drag &amp; drop</span>
+                    <span class="compare-dropzone__meta" id="meta-pdf-a">PDF only · Max 10 MB</span>
+                  </label>
+                </div>
+
+                <!-- PDF Document 2 -->
+                <div class="compare-slot">
+                  <div class="compare-slot__head">
+                    <span class="compare-slot__label">PDF Document 2</span>
+                    <button type="button" class="compare-slot__clear" id="clear-pdf-b" hidden>Remove</button>
+                  </div>
+
+                  <label class="compare-dropzone" id="dropzone-b" for="pdf-b-input">
+                    <input type="file" id="pdf-b-input" name="pdf_b" accept=".pdf,application/pdf" hidden />
+                    <svg class="compare-dropzone__icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                      <polyline points="14 2 14 8 20 8" />
+                      <line x1="12" y1="18" x2="12" y2="12" />
+                      <polyline points="9 15 12 12 15 15" />
+                    </svg>
+                    <span class="compare-dropzone__title" id="label-pdf-b">Choose PDF 2 or drag &amp; drop</span>
+                    <span class="compare-dropzone__meta" id="meta-pdf-b">PDF only · Max 10 MB</span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="compare-actions">
+                <button type="submit" class="btn btn--gold" id="compare-submit-btn">
+                  Compare PDFs
+                </button>
+                <button type="button" class="btn btn--outline-navy" id="compare-reset-btn">
+                  Clear
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Comparison Result Card -->
+          <div class="portal-card portal-card--compact compare-result" id="compare-result" hidden>
+            <div class="compare-result__top">
+              <div class="compare-gauge" id="compare-gauge" aria-hidden="true">
+                <div class="compare-gauge__inner">
+                  <span class="compare-gauge__value" id="compare-score">0%</span>
+                  <span class="compare-gauge__label">Match</span>
+                </div>
+              </div>
+
+              <div class="compare-result__summary">
+                <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px;">
+                  <h3 class="compare-result__verdict" id="compare-verdict">—</h3>
+                  <span class="status-badge" id="compare-exact-badge">—</span>
+                </div>
+                <p class="compare-result__desc" id="compare-desc">—</p>
+                <div class="alert alert--warning" id="compare-note" style="margin-top:12px;margin-bottom:0;" hidden>
+                  <span class="alert__text" id="compare-note-text"></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="compare-breakdown">
+              <div class="compare-bar-item">
+                <div class="compare-bar-item__head">
+                  <span>Content Similarity (Cosine)</span>
+                  <strong id="bar-cosine-val">0%</strong>
+                </div>
+                <div class="compare-bar-track"><div class="compare-bar-fill" id="bar-cosine"></div></div>
+              </div>
+
+              <div class="compare-bar-item">
+                <div class="compare-bar-item__head">
+                  <span id="bar-phrase-label">Phrase Match (5-word sequences)</span>
+                  <strong id="bar-phrase-val">0%</strong>
+                </div>
+                <div class="compare-bar-track"><div class="compare-bar-fill" id="bar-phrase"></div></div>
+              </div>
+
+              <div class="compare-bar-item">
+                <div class="compare-bar-item__head">
+                  <span>Vocabulary Overlap (Unique words)</span>
+                  <strong id="bar-vocab-val">0%</strong>
+                </div>
+                <div class="compare-bar-track"><div class="compare-bar-fill" id="bar-vocab"></div></div>
+              </div>
+            </div>
+
+            <div class="table-responsive table-responsive--fit" style="margin-top:20px;border:1px solid var(--border);border-radius:8px;">
+              <table class="papers-table papers-table--fit">
+                <thead>
+                  <tr>
+                    <th>Metric</th>
+                    <th>PDF Document 1</th>
+                    <th>PDF Document 2</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Filename</strong></td>
+                    <td id="cmp-name-a">—</td>
+                    <td id="cmp-name-b">—</td>
+                  </tr>
+                  <tr>
+                    <td><strong>File Size</strong></td>
+                    <td id="cmp-size-a">—</td>
+                    <td id="cmp-size-b">—</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Pages</strong></td>
+                    <td id="cmp-pages-a">—</td>
+                    <td id="cmp-pages-b">—</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Words Extracted</strong></td>
+                    <td id="cmp-words-a">—</td>
+                    <td id="cmp-words-b">—</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Shared Words / Phrases</strong></td>
+                    <td colspan="2" id="cmp-shared">—</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+        <!-- Tab 3: Change Password (Inline, matches /cmc & Editor Dashboard) -->
+        <section id="panel-rev-password" class="editor-panel" data-cp-panel aria-labelledby="rev-cp-title" hidden>
+          <div class="portal-card portal-card--compact">
+            <div class="portal-card__header" style="margin-bottom: 18px;">
+              <h2 id="rev-cp-title" style="font-size: 1.28rem; margin-bottom: 4px;">Change Password</h2>
+              <p class="portal-card__subtitle">
+                Enter your current password and choose a new password (minimum 8 characters). Updates immediately in the database.
+              </p>
+            </div>
+
+            <div class="alert alert--success" data-cp-success role="status" hidden>
+              <svg class="alert__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                <polyline points="22 4 12 14.01 9 11.01" />
+              </svg>
+              <span class="alert__text"></span>
+            </div>
+
+            <div class="alert alert--error" data-cp-error role="alert" hidden>
+              <svg class="alert__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10" />
+                <line x1="12" y1="8" x2="12" y2="12" />
+                <line x1="12" y1="16" x2="12.01" y2="16" />
+              </svg>
+              <span class="alert__text"></span>
+            </div>
+
+            <form data-inline-cp novalidate style="max-width: 560px;">
+              <div class="form-field" style="margin-bottom: 16px;">
+                <label class="form-label" for="rev_current_password">
+                  Current Password<span class="form-required">*</span>
+                </label>
+                <input class="form-input" type="password" id="rev_current_password" name="current_password" autocomplete="current-password" required />
+              </div>
+
+              <div class="form-field" style="margin-bottom: 16px;">
+                <label class="form-label" for="rev_new_password">
+                  New Password<span class="form-required">*</span>
+                </label>
+                <input class="form-input" type="password" id="rev_new_password" name="new_password" minlength="8" autocomplete="new-password" placeholder="Minimum 8 characters" required />
+              </div>
+
+              <div class="form-field" style="margin-bottom: 20px;">
+                <label class="form-label" for="rev_confirm_password">
+                  Confirm New Password<span class="form-required">*</span>
+                </label>
+                <input class="form-input" type="password" id="rev_confirm_password" name="confirm_password" minlength="8" autocomplete="new-password" placeholder="Re-enter new password" required />
+              </div>
+
+              <button type="submit" class="btn btn--gold">Update Password</button>
+            </form>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Final Approve Confirmation Modal Popup -->
+  <div class="modal-backdrop" id="final-approve-modal" role="presentation" hidden>
+    <div
+      class="modal-dialog"
+      style="max-width: 480px;"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="final-approve-modal-title"
+    >
+      <div class="modal-dialog__head">
+        <div>
+          <h2 id="final-approve-modal-title" class="modal-dialog__title">Confirm Final Approval</h2>
+          <p class="modal-dialog__subtitle">Approve this manuscript for Managing Editor publication.</p>
+        </div>
+        <button
+          type="button"
+          class="modal-dialog__close"
+          id="close-final-approve-btn"
+          aria-label="Close confirmation"
+        >
+          &times;
+        </button>
+      </div>
+
+      <div class="modal-dialog__body">
+        <div class="alert alert--error" id="final-approve-error" role="alert" hidden>
+          <span class="alert__text"></span>
+        </div>
+
+        <div class="pub-confirm-box">
+          <div class="pub-confirm-row">
+            <span>Manuscript</span>
+            <strong id="fa-modal-paper-title">—</strong>
+          </div>
+          <div class="pub-confirm-row">
+            <span>Approved Version</span>
+            <strong id="fa-modal-version">Version 1 (Latest)</strong>
+          </div>
+          <div class="pub-confirm-row">
+            <span>Comments Check</span>
+            <strong id="fa-modal-comments">All comments resolved</strong>
+          </div>
+        </div>
+
+        <p style="margin: 14px 0 0; font-size: 0.9rem; color: var(--text-muted); line-height: 1.55;">
+          Approving marks this paper as <strong>Ready to Publish</strong> and notifies the Managing Editor to prepare the final publication.
+        </p>
+
+        <div class="modal-dialog__footer">
+          <button type="button" class="btn btn--outline-navy btn--sm" id="cancel-final-approve-btn">
+            Cancel
+          </button>
+          <button type="button" class="btn btn--gold btn--sm" id="confirm-final-approve-btn">
+            Confirm Final Approve
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PDF Summary Modal Popup -->
+  <div class="modal-backdrop" id="summary-modal" role="presentation" hidden>
+    <div
+      class="modal-dialog summary-modal-dialog"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="summary-modal-title"
+    >
+      <div class="modal-dialog__head">
+        <div>
+          <h2 id="summary-modal-title" class="modal-dialog__title">Paper Summary</h2>
+          <p class="modal-dialog__subtitle" id="summary-modal-subtitle">Generating short note...</p>
+        </div>
+        <button
+          type="button"
+          class="modal-dialog__close"
+          id="close-summary-modal-btn"
+          aria-label="Close summary"
+        >
+          &times;
+        </button>
+      </div>
+
+      <div class="modal-dialog__body">
+        <div id="summary-loading" class="empty-state" style="padding: 32px 16px;">
+          <p class="empty-state__desc" style="margin-bottom: 0;">Analyzing PDF and preparing short summary note...</p>
+        </div>
+
+        <div class="alert alert--error" id="summary-error" role="alert" hidden>
+          <span class="alert__text"></span>
+        </div>
+
+        <div id="summary-content" hidden>
+          <div class="summary-meta-row" id="summary-meta-row">
+            <span class="summary-pill summary-pill--ai" id="summary-meta-engine" hidden>Gemini AI</span>
+            <span class="summary-pill" id="summary-meta-pages">— pages</span>
+            <span class="summary-pill" id="summary-meta-words">— words</span>
+            <span class="summary-pill" id="summary-meta-read">~— min read</span>
+            <span class="summary-pill" id="summary-meta-subject">—</span>
+          </div>
+
+          <div class="alert alert--warning" id="summary-fallback-note" style="margin-bottom: 14px;" hidden>
+            <span class="alert__text" id="summary-fallback-text"></span>
+          </div>
+
+          <div class="summary-short-box">
+            <div class="summary-section-label">Short Note</div>
+            <p class="summary-short-text" id="summary-short-note">—</p>
+          </div>
+
+          <div id="summary-highlights-wrap" style="margin-top: 16px;">
+            <div class="summary-section-label">Key Points Extracted</div>
+            <ul class="summary-highlights-list" id="summary-highlights-list"></ul>
+          </div>
+
+          <div id="summary-keywords-wrap" style="margin-top: 16px;" hidden>
+            <div class="summary-section-label">Key Topics</div>
+            <div class="summary-keywords" id="summary-keywords-list"></div>
+          </div>
+        </div>
+
+        <div class="modal-dialog__footer">
+          <button type="button" class="btn btn--outline-blue btn--sm" id="copy-summary-btn" hidden>
+            Copy Summary
+          </button>
+          <button type="button" class="btn btn--outline-navy btn--sm" id="ok-summary-modal-btn">
+            Close
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Highlight & Comment action (shown on single-page PDF text selection) -->
+  <button type="button" class="pdf-highlight-fab" id="pdf-highlight-fab" hidden>
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M12 20h9" />
+      <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" />
+    </svg>
+    <span>Highlight &amp; Comment</span>
+  </button>
+
+  <script src="/js/inline-change-password.js"></script>
+  <script src="/js/reviewer-dashboard.js"></script>
+</body>
+</html>

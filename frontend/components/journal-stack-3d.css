@@ -1,0 +1,301 @@
+/* Original light hero layout paired with the 3D floating journal stack */
+.hero__content--split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(300px, 0.95fr);
+  align-items: center;
+  gap: clamp(32px, 4.5vw, 64px);
+}
+
+.jstack-stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 460px;
+  perspective: 1300px;
+  user-select: none;
+}
+
+.jstack-wrap {
+  position: relative;
+  width: 100%;
+  max-width: 500px;
+  height: 450px;
+  transform-style: preserve-3d;
+}
+
+/* Layered cream paper folio sheets */
+.jstack-sheet {
+  position: absolute;
+  border-radius: 6px 14px 14px 6px;
+  background: linear-gradient(160deg, #FFFDF7 0%, #F4EFE2 100%);
+  border: 1px solid #D8CFBA;
+  color: var(--navy);
+  overflow: hidden;
+}
+
+.jstack-sheet__texture {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 23px,
+    rgba(11, 37, 69, 0.045) 24px
+  );
+}
+
+.jstack-sheet--left {
+  width: 262px;
+  height: 350px;
+  left: -26px;
+  top: 44px;
+  padding: 20px 18px;
+  box-shadow: -10px 18px 34px rgba(11, 37, 69, 0.14);
+  z-index: 1;
+}
+
+.jstack-sheet--right {
+  width: 268px;
+  height: 362px;
+  right: -26px;
+  top: 16px;
+  padding: 20px 18px;
+  background: linear-gradient(165deg, #FCF8EC 0%, #ECE4D0 100%);
+  box-shadow: 12px 20px 36px rgba(11, 37, 69, 0.16);
+  z-index: 2;
+}
+
+.jstack-sheet__kicker {
+  position: relative;
+  z-index: 1;
+  display: inline-block;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #8A5E08;
+  border-bottom: 1.5px solid rgba(224, 165, 38, 0.65);
+  padding-bottom: 3px;
+  margin-bottom: 12px;
+}
+
+.jstack-sheet__title {
+  position: relative;
+  z-index: 1;
+  font-family: var(--font-heading), Georgia, serif;
+  font-size: 1.02rem;
+  font-weight: 700;
+  line-height: 1.28;
+  color: var(--navy);
+  margin: 0 0 10px;
+}
+
+.jstack-sheet__meta {
+  position: relative;
+  z-index: 1;
+  font-size: 0.72rem;
+  color: #525B66;
+  line-height: 1.45;
+}
+
+.jstack-sheet__lines {
+  position: relative;
+  z-index: 1;
+  margin-top: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.jstack-sheet__lines span {
+  display: block;
+  height: 6px;
+  border-radius: 3px;
+  background: rgba(11, 37, 69, 0.1);
+}
+
+.jstack-sheet__lines span:nth-child(2) { width: 86%; }
+.jstack-sheet__lines span:nth-child(3) { width: 92%; }
+.jstack-sheet__lines span:nth-child(4) { width: 64%; }
+.jstack-sheet__lines span:nth-child(5) { width: 78%; }
+
+/* Front 3D navy cloth-bound journal cover */
+.jstack-cover {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 304px;
+  height: 410px;
+  margin-left: -152px;
+  margin-top: -205px;
+  border-radius: 6px 14px 14px 6px;
+  background-color: #081C36;
+  background-image:
+    radial-gradient(circle at 22% 16%, rgba(224, 165, 38, 0.24) 0%, transparent 48%),
+    linear-gradient(150deg, #0D2D56 0%, #071930 100%);
+  border: 1.5px solid rgba(224, 165, 38, 0.65);
+  box-shadow:
+    -12px 0 0 -4px #E7DFCC,
+    -14px 0 0 -4px #C5B99E,
+    0 28px 54px rgba(11, 37, 69, 0.28),
+    inset 16px 0 24px -10px rgba(0, 0, 0, 0.52);
+  padding: 22px 24px 24px 30px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  color: #FFFFFF;
+  z-index: 10;
+  backface-visibility: hidden;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.jstack-cover__spine {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 10px;
+  width: 3px;
+  background: linear-gradient(
+    to right,
+    rgba(0, 0, 0, 0.45),
+    rgba(224, 165, 38, 0.45),
+    rgba(0, 0, 0, 0.25)
+  );
+  pointer-events: none;
+}
+
+.jstack-cover__sheen {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+  mix-blend-mode: screen;
+}
+
+.jstack-cover__frame {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  border: 1px solid rgba(224, 165, 38, 0.55);
+  border-radius: 4px;
+  padding: 18px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  text-align: center;
+}
+
+.jstack-cover__top {
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #FDE59B;
+}
+
+.jstack-cover__crest {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  padding: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.42), 0 0 0 3px rgba(224, 165, 38, 0.55);
+  margin: 6px 0;
+}
+
+.jstack-cover__crest img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.jstack-cover__title {
+  font-family: var(--font-heading), Georgia, serif;
+  font-size: 1.72rem;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+  color: #FFFFFF;
+  margin: 4px 0 6px;
+}
+
+.jstack-cover__rule {
+  width: 48px;
+  height: 2px;
+  background: var(--gold);
+  border-radius: 999px;
+  margin: 0 auto 8px;
+}
+
+.jstack-cover__issue {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #FCE6A6;
+  letter-spacing: 0.04em;
+}
+
+.jstack-cover__bottom {
+  width: 100%;
+  padding-top: 10px;
+  border-top: 1px solid rgba(224, 165, 38, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+@media (max-width: 1020px) {
+  .hero__content--split {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 40px;
+    text-align: center;
+  }
+
+  .hero__content--split .hero__text {
+    max-width: 620px;
+    margin: 0 auto;
+  }
+
+  .hero__content--split .hero__desc {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .hero__content--split .hero__actions {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 640px) {
+  .jstack-sheet--left,
+  .jstack-sheet--right {
+    display: none;
+  }
+
+  .jstack-stage {
+    min-height: 380px;
+  }
+
+  .jstack-wrap {
+    height: 376px;
+    max-width: 274px;
+  }
+
+  .jstack-cover {
+    width: 268px;
+    height: 364px;
+    margin-left: -134px;
+    margin-top: -182px;
+  }
+}

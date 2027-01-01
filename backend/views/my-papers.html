@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Papers — The Campus Scholar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="/css/styles.css" />
+  <link rel="stylesheet" href="/css/dashboard-theme.css" />
+</head>
+<body class="has-sidebar">
+  <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+  <div class="author-layout">
+    <!-- Left Sidebar Menu (Author Name, My Papers, Submit Paper, Logout) -->
+    <aside class="author-sidebar" id="author-sidebar" aria-label="Author menu">
+      <div class="author-sidebar__brand">
+        <a href="http://localhost:3000" class="author-sidebar__brand-link">
+          <span class="logo-frame logo-frame--sm">
+            <img src="/assets/college-logo.png" alt="Madras Christian College crest logo" width="40" height="40" />
+          </span>
+          <span class="author-sidebar__brand-text">
+            <span class="author-sidebar__title">The Campus Scholar</span>
+            <span class="author-sidebar__sub">Author Portal</span>
+          </span>
+        </a>
+        <button type="button" class="left-drawer__close" id="sidebar-close" aria-label="Close menu">&times;</button>
+      </div>
+
+      <div class="author-sidebar__user">
+        <span class="author-sidebar__avatar" id="sidebar-user-avatar">A</span>
+        <div class="author-sidebar__user-info">
+          <span class="author-sidebar__user-name" id="sidebar-user-name">Author</span>
+          <span class="author-sidebar__user-meta" id="sidebar-user-meta">Loading profile...</span>
+        </div>
+      </div>
+
+      <nav class="author-sidebar__nav" aria-label="Author navigation">
+        <a href="/submit" class="author-sidebar__link">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="22" y1="2" x2="11" y2="13" />
+            <polygon points="22 2 15 22 11 13 2 9 22 2" />
+          </svg>
+          <span>Submit Paper</span>
+        </a>
+        <a href="/my-papers" class="author-sidebar__link is-active" aria-current="page">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+            <polyline points="14 2 14 8 20 8" />
+            <line x1="16" y1="13" x2="8" y2="13" />
+            <line x1="16" y1="17" x2="8" y2="17" />
+          </svg>
+          <span>My Papers</span>
+        </a>
+        <button type="button" class="author-sidebar__link" data-author-tab="password">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+            <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+          </svg>
+          <span>Change Password</span>
+        </button>
+      </nav>
+
+      <div class="author-sidebar__footer">
+        <form method="POST" action="/logout" class="logout-form" style="width:100%;">
+          <button type="submit" class="author-sidebar__logout">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+              <polyline points="16 17 21 12 16 7" />
+              <line x1="21" y1="12" x2="9" y2="12" />
+            </svg>
+            <span>Logout</span>
+          </button>
+        </form>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="author-main">
+      <header class="author-mobile-bar">
+        <button type="button" class="author-mobile-bar__btn" id="sidebar-toggle" aria-label="Open menu" aria-expanded="false">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+        </button>
+        <span class="author-mobile-bar__title">The Campus Scholar</span>
+      </header>
+
+      <main>
+        <section class="portal-section">
+          <div class="container">
+            <div id="author-main-panel" class="portal-shell portal-shell--table">
+              <!-- Single Scholarly Header (no duplicate eyebrow or Submit button) -->
+              <header class="sj-page-head">
+                <div>
+                  <span class="sj-page-rule" aria-hidden="true"></span>
+                  <h1 class="sj-page-title">My Manuscripts</h1>
+                  <p class="sj-page-subtitle">
+                    Track review progress, respond to feedback, and upload revised versions.
+                  </p>
+                </div>
+              </header>
+
+              <!-- Clickable Summary Cards (live data from /api/my-papers) -->
+              <div class="sj-stats-grid" role="group" aria-label="Filter manuscripts by status">
+                <button type="button" class="sj-stat-card is-active" data-stat-filter="all" aria-pressed="true">
+                  <div class="sj-stat-card__top">
+                    <span class="sj-stat-card__label">Total Papers</span>
+                    <span class="sj-stat-card__icon" aria-hidden="true">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                    </span>
+                  </div>
+                  <span class="sj-stat-card__value" id="stat-total">—</span>
+                  <span class="sj-stat-card__hint">View all submissions</span>
+                </button>
+
+                <button type="button" class="sj-stat-card sj-stat-card--review" data-stat-filter="under_review" aria-pressed="false">
+                  <div class="sj-stat-card__top">
+                    <span class="sj-stat-card__label">Under Review</span>
+                    <span class="sj-stat-card__icon" aria-hidden="true">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                    </span>
+                  </div>
+                  <span class="sj-stat-card__value" id="stat-review">—</span>
+                  <span class="sj-stat-card__hint">With peer reviewers</span>
+                </button>
+
+                <button type="button" class="sj-stat-card sj-stat-card--action" data-stat-filter="action_needed" aria-pressed="false">
+                  <div class="sj-stat-card__top">
+                    <span class="sj-stat-card__label">Action Needed</span>
+                    <span class="sj-stat-card__icon" aria-hidden="true">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                    </span>
+                  </div>
+                  <span class="sj-stat-card__value" id="stat-action">—</span>
+                  <span class="sj-stat-card__hint">Open comments / revisions</span>
+                </button>
+
+                <button type="button" class="sj-stat-card sj-stat-card--done" data-stat-filter="accepted_published" aria-pressed="false">
+                  <div class="sj-stat-card__top">
+                    <span class="sj-stat-card__label">Accepted / Published</span>
+                    <span class="sj-stat-card__icon" aria-hidden="true">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                    </span>
+                  </div>
+                  <span class="sj-stat-card__value" id="stat-done">—</span>
+                  <span class="sj-stat-card__hint">Completed decisions</span>
+                </button>
+              </div>
+
+              <div class="sj-banner sj-banner--success" id="papers-success" role="status" aria-live="polite" hidden>
+                <span id="papers-success-text"></span>
+                <button type="button" class="sj-banner__close" id="papers-success-close" aria-label="Dismiss message">&times;</button>
+              </div>
+
+              <div class="alert alert--error" id="papers-error" role="alert" hidden>
+                <svg class="alert__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10" />
+                  <line x1="12" y1="8" x2="12" y2="12" />
+                  <line x1="12" y1="16" x2="12.01" y2="16" />
+                </svg>
+                <span class="alert__text"></span>
+              </div>
+
+              <div class="sj-filter-bar" id="papers-filter-bar" hidden>
+                <span>Showing <strong id="papers-filter-label">All Papers</strong> (<span id="papers-count">0</span>)</span>
+                <button type="button" class="sj-filter-clear" id="papers-filter-clear">Show all papers</button>
+              </div>
+
+              <!-- Loading Skeleton Placeholders -->
+              <div id="papers-loading" class="sj-skeleton-grid" aria-label="Loading manuscripts">
+                <div class="sj-skeleton-card">
+                  <div class="sj-skeleton sj-skeleton--title"></div>
+                  <div class="sj-skeleton sj-skeleton--short"></div>
+                  <div class="sj-skeleton sj-skeleton--bar"></div>
+                  <div class="sj-skeleton sj-skeleton--btn"></div>
+                </div>
+                <div class="sj-skeleton-card">
+                  <div class="sj-skeleton sj-skeleton--title"></div>
+                  <div class="sj-skeleton sj-skeleton--short"></div>
+                  <div class="sj-skeleton sj-skeleton--bar"></div>
+                  <div class="sj-skeleton sj-skeleton--btn"></div>
+                </div>
+              </div>
+
+              <!-- Empty State (no submissions at all) -->
+              <div id="papers-empty" class="sj-empty" hidden>
+                <svg class="sj-empty__icon" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                  <polyline points="14 2 14 8 20 8" />
+                  <line x1="16" y1="13" x2="8" y2="13" />
+                  <line x1="16" y1="17" x2="8" y2="17" />
+                </svg>
+                <h2 class="sj-empty__title">No manuscripts submitted yet</h2>
+                <p class="sj-empty__desc">
+                  Once you submit a PDF manuscript, you can track its editorial stage, review highlights, and upload revisions here.
+                </p>
+                <a href="/submit" class="btn btn--gold">Submit Your First Paper</a>
+              </div>
+
+              <!-- Filtered Empty State -->
+              <div id="papers-filtered-empty" class="sj-empty" hidden>
+                <h2 class="sj-empty__title">No manuscripts in this category</h2>
+                <p class="sj-empty__desc">Try selecting another summary card above to view your other submissions.</p>
+                <button type="button" class="btn btn--outline-blue btn--sm" id="papers-empty-reset">Show All Papers</button>
+              </div>
+
+              <!-- Author Manuscript Cards Grid -->
+              <div id="papers-cards-grid" class="sj-papers-grid" hidden></div>
+            </div>
+
+            <!-- Inline Paper PDF Viewer & Anonymous Reviewer Comments (Author Side) -->
+            <div id="panel-author-viewer" class="portal-shell portal-shell--table editor-panel" hidden>
+              <div class="review-workspace-bar">
+                <div class="review-workspace-bar__left">
+                  <button type="button" class="btn btn--outline-navy btn--xs" id="mp-viewer-back">
+                    &larr; Back to My Papers
+                  </button>
+                  <div style="min-width:0;">
+                    <h2 class="review-workspace-bar__title" id="mp-viewer-title">Manuscript</h2>
+                    <div class="review-workspace-bar__meta" id="mp-viewer-meta">—</div>
+                  </div>
+                </div>
+                <div class="review-workspace-bar__actions">
+                  <select id="mp-version-select" class="form-select" style="padding:5px 28px 5px 10px;font-size:0.8rem;height:32px;" title="Select paper version" aria-label="Select paper version"></select>
+                  <button type="button" class="btn btn--gold btn--xs" id="mp-open-revise-btn">
+                    Upload Revised Version
+                  </button>
+                  <a class="btn btn--outline-blue btn--icon" id="mp-viewer-open-tab" href="#" target="_blank" rel="noopener noreferrer" title="Open PDF in new tab" aria-label="Open PDF in new tab">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                      <polyline points="15 3 21 3 21 9" />
+                      <line x1="10" y1="14" x2="21" y2="3" />
+                    </svg>
+                  </a>
+                  <a class="btn btn--blue btn--icon" id="mp-viewer-download" href="#" title="Download PDF" aria-label="Download PDF">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                      <polyline points="7 10 12 15 17 10" />
+                      <line x1="12" y1="15" x2="12" y2="3" />
+                    </svg>
+                  </a>
+                </div>
+              </div>
+
+              <div class="author-review-grid">
+                <div class="review-pdf-pane">
+                  <div class="pdfjs-toolbar" role="toolbar" aria-label="PDF controls">
+                    <div class="pdfjs-toolbar__group">
+                      <button type="button" class="pdfjs-btn" id="mp-pdfjs-prev" title="Previous page" aria-label="Previous page">&#8249;</button>
+                      <input type="number" class="pdfjs-page-input" id="mp-pdfjs-page-input" min="1" value="1" aria-label="Current page number" />
+                      <span class="pdfjs-page-total" id="mp-pdfjs-page-total">/ —</span>
+                      <button type="button" class="pdfjs-btn" id="mp-pdfjs-next" title="Next page" aria-label="Next page">&#8250;</button>
+                    </div>
+                    <div class="pdfjs-toolbar__sep"></div>
+                    <div class="pdfjs-toolbar__group">
+                      <button type="button" class="pdfjs-btn" id="mp-pdfjs-zoom-out" title="Zoom out" aria-label="Zoom out">&minus;</button>
+                      <span class="pdfjs-zoom-label" id="mp-pdfjs-zoom-label">100%</span>
+                      <button type="button" class="pdfjs-btn" id="mp-pdfjs-zoom-in" title="Zoom in" aria-label="Zoom in">+</button>
+                      <button type="button" class="pdfjs-btn pdfjs-btn--text" id="mp-pdfjs-fit-width" title="Fit to width">Fit width</button>
+                    </div>
+                  </div>
+                  <div class="pdfjs-scroll" id="mp-pdfjs-scroll">
+                    <div class="pdfjs-status" id="mp-pdfjs-status">Loading PDF document…</div>
+                    <div class="pdfjs-pages" id="mp-pdfjs-pages"></div>
+                  </div>
+                </div>
+
+                <aside class="review-comments-pane" aria-label="Reviewer comments">
+                  <div class="review-comments-pane__head">
+                    <h3 class="review-comments-pane__title">Revision Checklist</h3>
+                    <p class="review-comments-pane__sub">
+                      Click Mark Addressed on every open comment before uploading a revised PDF.
+                    </p>
+                  </div>
+                  <div class="author-checklist-bar" id="mp-checklist-bar">0 Open · 0 Addressed · 0 Resolved</div>
+                  <div class="alert alert--warning" id="mp-revise-lock-note" style="margin:0 0 8px;padding:7px 10px;font-size:0.78rem;" hidden></div>
+                  <div class="review-comments-list" id="mp-comments-list">
+                    <p style="font-size:0.84rem;color:var(--text-muted);text-align:center;margin:20px 0;">
+                      Loading comments...
+                    </p>
+                  </div>
+                </aside>
+              </div>
+            </div>
+
+            <!-- Inline Change Password Panel (same screen right side) -->
+            <div id="panel-author-password" class="portal-shell portal-shell--table editor-panel" data-cp-panel hidden>
+              <div class="portal-card portal-card--compact">
+                <div class="portal-card__header" style="margin-bottom: 18px;">
+                  <span class="portal-card__eyebrow">Account Security</span>
+                  <h2 class="portal-card__title" style="font-size: 1.4rem;">Change Password</h2>
+                  <p class="portal-card__subtitle">
+                    Enter your current password and choose a new password (minimum 8 characters). Updates immediately in the database.
+                  </p>
+                </div>
+
+                <div class="alert alert--success" data-cp-success role="status" hidden>
+                  <svg class="alert__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                    <polyline points="22 4 12 14.01 9 11.01" />
+                  </svg>
+                  <span class="alert__text"></span>
+                </div>
+
+                <div class="alert alert--error" data-cp-error role="alert" hidden>
+                  <svg class="alert__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10" />
+                    <line x1="12" y1="8" x2="12" y2="12" />
+                    <line x1="12" y1="16" x2="12.01" y2="16" />
+                  </svg>
+                  <span class="alert__text"></span>
+                </div>
+
+                <form data-inline-cp novalidate style="max-width: 560px;">
+                  <div class="form-field" style="margin-bottom: 16px;">
+                    <label class="form-label" for="mp_current_password">
+                      Current Password<span class="form-required">*</span>
+                    </label>
+                    <input class="form-input" type="password" id="mp_current_password" name="current_password" autocomplete="current-password" required />
+                  </div>
+
+                  <div class="form-field" style="margin-bottom: 16px;">
+                    <label class="form-label" for="mp_new_password">
+                      New Password<span class="form-required">*</span>
+                    </label>
+                    <input class="form-input" type="password" id="mp_new_password" name="new_password" minlength="8" autocomplete="new-password" placeholder="Minimum 8 characters" required />
+                  </div>
+
+                  <div class="form-field" style="margin-bottom: 20px;">
+                    <label class="form-label" for="mp_confirm_password">
+                      Confirm New Password<span class="form-required">*</span>
+                    </label>
+                    <input class="form-input" type="password" id="mp_confirm_password" name="confirm_password" minlength="8" autocomplete="new-password" placeholder="Re-enter new password" required />
+                  </div>
+
+                  <button type="submit" class="btn btn--gold">Update Password</button>
+                </form>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <div class="container">
+          <div class="footer__bottom" style="border-top: none;">
+            <p>&copy; 2026 The Campus Scholar — Madras Christian College. All rights reserved.</p>
+            <p class="footer__credit">Website developed by Innoveity Tech Solution</p>
+          </div>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Upload Revised Version Modal (Author) -->
+  <div class="modal-backdrop" id="revise-paper-modal" role="presentation" hidden>
+    <div class="modal-dialog" style="max-width: 560px;" role="dialog" aria-modal="true" aria-labelledby="revise-modal-title">
+      <div class="modal-dialog__head">
+        <div>
+          <h2 id="revise-modal-title" class="modal-dialog__title">Upload Revised Version</h2>
+          <p class="modal-dialog__subtitle" id="revise-modal-subtitle">Attach a new PDF version. Previous versions are preserved.</p>
+        </div>
+        <button type="button" class="modal-dialog__close" id="close-revise-modal" aria-label="Close">&times;</button>
+      </div>
+      <form id="revise-paper-form" class="modal-dialog__body" novalidate>
+        <div class="alert alert--warning" id="revise-unanswered-warn" style="margin-bottom:14px;" hidden>
+          <span class="alert__text" id="revise-unanswered-text"></span>
+        </div>
+        <div class="alert alert--error" id="revise-error" role="alert" style="margin-bottom:14px;" hidden>
+          <span class="alert__text"></span>
+        </div>
+        <div class="form-field" style="margin-bottom:14px;">
+          <label class="form-label" for="revise-pdf-input">Revised Manuscript PDF<span class="form-required">*</span></label>
+          <input class="form-input" type="file" id="revise-pdf-input" accept=".pdf,application/pdf" required />
+          <span class="form-hint">PDF only, maximum 10 MB. Stored as a new version (never overwrites previous files).</span>
+        </div>
+        <div class="form-field">
+          <label class="form-label" for="revise-summary-input">Summary of Changes<span class="form-required">*</span></label>
+          <textarea class="form-input" id="revise-summary-input" rows="4" maxlength="2000" placeholder="Briefly describe what you revised in this version..." required></textarea>
+        </div>
+        <div class="modal-dialog__footer">
+          <button type="button" class="btn btn--outline-navy" id="cancel-revise-modal">Cancel</button>
+          <button type="submit" class="btn btn--gold" id="submit-revise-btn">Upload Revised Version</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="site-toast" role="status" hidden>
+    <span id="site-toast-msg"></span>
+    <button type="button" class="toast__close" id="site-toast-close" aria-label="Dismiss">&times;</button>
+  </div>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/inline-change-password.js"></script>
+  <script src="/js/my-papers.js"></script>
+</body>
+</html>
